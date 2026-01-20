@@ -6,14 +6,10 @@ const routes = [
   {
     path: "/",
     element: <App />,
-  },
-  {
-    path: "signup",
-    element: <Signup />,
-  },
-  {
-    path: "login",
-    element: <Login />,
+    children: [
+      { path: "signup", element: <Signup /> },
+      { path: "login", element: <Login /> },
+    ],
   },
 ];
 
