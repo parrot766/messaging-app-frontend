@@ -16,7 +16,7 @@ function Login() {
       const data = await postLogin(name, password);
 
       localStorage.setItem("token", data.token);
-      navigate("/home");
+      navigate("/");
     } catch (error) {
       const fieldErrors = {};
 
