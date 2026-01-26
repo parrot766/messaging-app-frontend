@@ -17,7 +17,7 @@ function ChatList() {
     }
 
     getChats();
-  });
+  }, []);
 
   return (
     <div>
