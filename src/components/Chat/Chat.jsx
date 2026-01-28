@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { getChatMessages, sendMessage } from "../../services/ChatService";
-import { useParams } from "react-router";
+import { useLocation, useParams } from "react-router";
 import Message from "../Message/Message";
 
 function Chat() {
   const [messages, setMessages] = useState([]);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
+  const location = useLocation();
+  const recipient = location.state?.recipient;
 
   useEffect(() => {
     async function getMessages() {
@@ -36,7 +38,7 @@ function Chat() {
   return (
     <div>
       <div className="top-bar">
-        <div>pfp + name</div>
+        <div>{recipient ? recipient.name : "Loading..."}</div>
         <div>options</div>
       </div>
       <div className="chat">
