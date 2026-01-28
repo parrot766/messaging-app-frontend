@@ -2,6 +2,7 @@ import { Link, Outlet } from "react-router";
 import { getMyChats } from "../../services/ChatService";
 import { useEffect, useState } from "react";
 import ChatCard from "../ChatCard.jsx/ChatCard";
+import style from "./ChatList.module.css";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
@@ -20,16 +21,18 @@ function ChatList() {
   }, []);
 
   return (
-    <div>
-      <h2>Chats</h2>
-      <div className="chat-list">
-        {chats.map((chat) => {
-          return (
-            <Link to={`${chat.uuid}`}>
-              <ChatCard key={chat.id} recipient={chat.members[1]} />
-            </Link>
-          );
-        })}
+    <div className={style["chat-list"]}>
+      <div>
+        <h2>Chats</h2>
+        <div className="chat-list">
+          {chats.map((chat) => {
+            return (
+              <Link to={`${chat.uuid}`}>
+                <ChatCard key={chat.id} recipient={chat.members[1]} />
+              </Link>
+            );
+          })}
+        </div>
       </div>
       <Outlet />
     </div>
