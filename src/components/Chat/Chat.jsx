@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { getChatMessages } from "../../services/ChatService";
+import { getChatMessages, sendMessage } from "../../services/ChatService";
 import { useParams } from "react-router";
 import Message from "../Message/Message";
 
 function Chat() {
   const [messages, setMessages] = useState([]);
+  const [content, setContent] = useState("");
   const { chatUuid } = useParams();
 
   useEffect(() => {
@@ -20,6 +21,18 @@ function Chat() {
     getMessages();
   }, [chatUuid]);
 
+  async function handleSendMessage() {
+    if (!content.trim()) return;
+
+    try {
+      const message = await sendMessage(chatUuid, content);
+      setMessages((prevMsgs) => [...prevMsgs, message]);
+      setContent("");
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <div>
       <div className="top-bar">
@@ -34,8 +47,21 @@ function Chat() {
         </div>
       </div>
       <div className="message-input">
-        <input type="text" name="" id="" />
-        <button>Send</button>
+        <input
+          type="text"
+          name="content"
+          id="content"
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleSendMessage();
+            }
+          }}
+        />
+        <button onClick={handleSendMessage} disabled={!content.trim()}>
+          Send
+        </button>
       </div>
     </div>
   );
