@@ -1,0 +1,8 @@
+.chat-list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.chat-list > div {
+  flex: 1;
+}
