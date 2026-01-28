@@ -1,6 +1,10 @@
 import App from "./App";
 import Login from "./components/Login/Login";
 import Signup from "./components/Signup/Signup";
+import RequireAuth from "./components/RequireAuth";
+import ChatList from "./components/ChatList/ChatList";
+import EmptyChat from "./components/EmptyChat/EmptyChat";
+import Chat from "./components/Chat/Chat";
 
 const routes = [
   {
@@ -9,6 +13,19 @@ const routes = [
     children: [
       { path: "signup", element: <Signup /> },
       { path: "login", element: <Login /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            path: "chats",
+            element: <ChatList />,
+            children: [
+              { index: true, element: <EmptyChat /> },
+              { path: ":chatUuid", element: <Chat /> },
+            ],
+          },
+        ],
+      },
     ],
   },
 ];
