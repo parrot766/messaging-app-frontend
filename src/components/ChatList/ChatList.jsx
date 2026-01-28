@@ -27,7 +27,7 @@ function ChatList() {
         <div className="chat-list">
           {chats.map((chat) => {
             return (
-              <Link to={`${chat.uuid}`}>
+              <Link to={`${chat.uuid}`} state={{ recipient: chat.members[1] }}>
                 <ChatCard key={chat.id} recipient={chat.members[1]} />
               </Link>
             );
