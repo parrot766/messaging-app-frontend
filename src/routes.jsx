@@ -5,6 +5,8 @@ import RequireAuth from "./components/RequireAuth";
 import ChatList from "./components/ChatList/ChatList";
 import EmptyChat from "./components/EmptyChat/EmptyChat";
 import Chat from "./components/Chat/Chat";
+import MyProfile from "./components/MyProfile/MyProfile";
+import UserProfile from "./components/UserProfile/UserProfile";
 
 const routes = [
   {
@@ -23,6 +25,11 @@ const routes = [
               { index: true, element: <EmptyChat /> },
               { path: ":chatUuid", element: <Chat /> },
             ],
+          },
+          { path: "profile", element: <MyProfile /> },
+          {
+            path: "users",
+            children: [{ path: ":username", element: <UserProfile /> }],
           },
         ],
       },
