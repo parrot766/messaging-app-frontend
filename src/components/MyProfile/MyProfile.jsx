@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getMyProfile, patchMyProfile } from "../../services/userService";
 
 function MyProfile() {
-  const [user, setUser] = useState([]);
+  const [user, setUser] = useState({});
   const [editing, setEditing] = useState(false);
   const [updates, setUpdates] = useState({});
 
@@ -28,6 +28,10 @@ function MyProfile() {
     } catch (error) {
       console.log(error);
     }
+  }
+
+  if (!user) {
+    <div>Loading...</div>;
   }
 
   return (
