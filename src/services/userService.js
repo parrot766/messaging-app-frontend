@@ -14,3 +14,25 @@ export async function getMyProfile() {
 
   return data.user;
 }
+
+export async function patchMyProfile(updates) {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/user/me`, {
+    mode: "cors",
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(updates),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+
+  return data.user;
+}
