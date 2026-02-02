@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { getMyProfile } from "../../services/userService";
+import { getMyProfile, patchMyProfile } from "../../services/userService";
 
 function MyProfile() {
   const [user, setUser] = useState([]);
+  const [editing, setEditing] = useState(false);
+  const [updates, setUpdates] = useState({});
 
   useEffect(() => {
     async function getUserData() {
@@ -17,6 +19,17 @@ function MyProfile() {
     getUserData();
   }, []);
 
+  async function handleSubmitClick() {
+    try {
+      const updatedUser = await patchMyProfile(updates);
+      setEditing(false);
+      setUser(updatedUser);
+      setUpdates({});
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return (
     <div>
       <h2>My Profile</h2>
@@ -25,7 +38,34 @@ function MyProfile() {
           Avatar: <img src={user.avatarUrl} />
         </div>
         <div>Username: {user.name}</div>
-        <div>Bio: {user.bio}</div>
+        <div>
+          {editing ? (
+            <div>
+              <label htmlFor="bio">Bio</label>
+              <input
+                type="text"
+                id="bio"
+                value={updates.bio}
+                onChange={(e) => {
+                  setUpdates((prev) => ({ ...prev, bio: e.target.value }));
+                }}
+              />
+              <button onClick={handleSubmitClick}>Submit</button>
+            </div>
+          ) : (
+            <div>
+              <div>Bio: {user.bio}</div>
+              <button
+                onClick={() => {
+                  setUpdates({ bio: user.bio });
+                  setEditing(!editing);
+                }}
+              >
+                Edit
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
