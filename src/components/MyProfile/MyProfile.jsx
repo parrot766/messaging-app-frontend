@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { getMyProfile, patchMyProfile } from "../../services/userService";
+import {
+  getMyProfile,
+  patchMyProfile,
+  updateMyAvatar,
+} from "../../services/userService";
 
 function MyProfile() {
   const [user, setUser] = useState({});
@@ -30,6 +34,18 @@ function MyProfile() {
     }
   }
 
+  async function handleAvatarChange(e) {
+    try {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const updatedUser = await updateMyAvatar(file);
+      setUser(updatedUser);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   if (!user) {
     <div>Loading...</div>;
   }
@@ -40,6 +56,11 @@ function MyProfile() {
       <div>
         <div>
           Avatar: <img src={user.avatarUrl} />
+          <input
+            type="file"
+            accept=".png, .jpg, .jpeg, image/png, image/jpeg"
+            onChange={(e) => handleAvatarChange(e)}
+          />
         </div>
         <div>Username: {user.name}</div>
         <div>
