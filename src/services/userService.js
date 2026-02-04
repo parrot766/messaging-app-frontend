@@ -36,3 +36,27 @@ export async function patchMyProfile(updates) {
 
   return data.user;
 }
+
+export async function updateMyAvatar(avatar) {
+  const token = localStorage.getItem("token");
+
+  const formData = new FormData();
+  formData.append("avatar", avatar);
+
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/user/me/avatar`, {
+    mode: "cors",
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+
+  return data.user;
+}
