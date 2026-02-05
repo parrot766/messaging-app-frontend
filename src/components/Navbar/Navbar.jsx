@@ -1,10 +1,11 @@
+import { Link } from "react-router";
 import style from "./Navbar.module.css";
 
 function Navbar() {
   return (
     <nav className={style.nav}>
-      <div>Home</div>
-      <div>profile</div>
+      <Link to="/chats">Chats</Link>
+      <Link to="/profile">Profile</Link>
     </nav>
   );
 }
