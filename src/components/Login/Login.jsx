@@ -58,7 +58,7 @@ function Login() {
           {errors._form && <p>{errors._form}</p>}
         </form>
         <div>
-          Not registered? <Link to="signup">Sign up!</Link>
+          Not registered? <Link to="/signup">Sign up!</Link>
         </div>
       </div>
     </>
