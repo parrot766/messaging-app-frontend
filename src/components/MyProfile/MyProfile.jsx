@@ -6,7 +6,7 @@ import {
 } from "../../services/userService";
 
 function MyProfile() {
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(false);
   const [updates, setUpdates] = useState({});
 
@@ -47,7 +47,7 @@ function MyProfile() {
   }
 
   if (!user) {
-    <div>Loading...</div>;
+    return <div>Loading...</div>;
   }
 
   return (
