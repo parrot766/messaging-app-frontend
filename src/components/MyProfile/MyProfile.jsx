@@ -4,11 +4,14 @@ import {
   patchMyProfile,
   updateMyAvatar,
 } from "../../services/userService";
+import { getMyFriendRequests } from "../../services/friendsService";
+import FriendRequestCard from "../FriendRequestCard/FriendRequestCard";
 
 function MyProfile() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(false);
   const [updates, setUpdates] = useState({});
+  const [friendRequests, setFriendRequests] = useState([]);
 
   useEffect(() => {
     async function getUserData() {
@@ -21,6 +24,19 @@ function MyProfile() {
     }
 
     getUserData();
+  }, []);
+
+  useEffect(() => {
+    async function getFriendRequests() {
+      try {
+        const requests = await getMyFriendRequests();
+        setFriendRequests(requests);
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    getFriendRequests();
   }, []);
 
   async function handleSubmitClick() {
@@ -90,6 +106,18 @@ function MyProfile() {
               </button>
             </div>
           )}
+        </div>
+        <div>
+          <div>Friend requests:</div>
+          <div>
+            {friendRequests.map((request) => (
+              <FriendRequestCard
+                name={request.requester.name}
+                avatarUrl={request.requester.avatarUrl}
+                createdAt={request.createdAt}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>
