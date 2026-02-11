@@ -1,0 +1,25 @@
+.request {
+  display: flex;
+  flex-direction: column;
+  max-width: 40%;
+}
+
+.requester {
+  display: flex;
+  gap: 3%;
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 15%;
+}
+
+.buttons {
+  display: flex;
+}
+
+.requester > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
