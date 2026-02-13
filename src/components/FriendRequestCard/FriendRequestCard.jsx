@@ -1,6 +1,6 @@
 import style from "./FriendRequestCard.module.css";
 
-function FriendRequestCard({ name, avatarUrl, createdAt }) {
+function FriendRequestCard({ name, avatarUrl, createdAt, onAccept }) {
   return (
     <div className={style.request}>
       <div className={style.requester}>
@@ -12,7 +12,7 @@ function FriendRequestCard({ name, avatarUrl, createdAt }) {
         <div>
           <div>{name}</div>
           <div className={style.buttons}>
-            <button>accept</button>
+            <button onClick={onAccept}>accept</button>
             <button>reject</button>
           </div>
           <div>Sent {createdAt}</div>
