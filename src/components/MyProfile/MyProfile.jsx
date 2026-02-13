@@ -4,7 +4,10 @@ import {
   patchMyProfile,
   updateMyAvatar,
 } from "../../services/userService";
-import { getMyFriendRequests } from "../../services/friendsService";
+import {
+  getMyFriendRequests,
+  postAcceptFriendRequest,
+} from "../../services/friendsService";
 import FriendRequestCard from "../FriendRequestCard/FriendRequestCard";
 
 function MyProfile() {
@@ -38,6 +41,17 @@ function MyProfile() {
 
     getFriendRequests();
   }, []);
+
+  async function handleAcceptFriendRequest(requestId) {
+    try {
+      await postAcceptFriendRequest(requestId);
+      setFriendRequests((prev) =>
+        prev.filter((request) => request.id !== requestId),
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   async function handleSubmitClick() {
     try {
@@ -112,9 +126,11 @@ function MyProfile() {
           <div>
             {friendRequests.map((request) => (
               <FriendRequestCard
+                key={request.id}
                 name={request.requester.name}
                 avatarUrl={request.requester.avatarUrl}
                 createdAt={request.createdAt}
+                onAccept={() => handleAcceptFriendRequest(request.id)}
               />
             ))}
           </div>
