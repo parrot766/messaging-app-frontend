@@ -13,3 +13,21 @@ export async function getMyFriendRequests() {
 
   return data.requests;
 }
+
+export async function postAcceptFriendRequest(requestId) {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/friend-requests/${requestId}/accept`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+      method: "POST",
+    },
+  );
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+}
