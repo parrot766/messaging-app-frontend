@@ -7,6 +7,7 @@ import EmptyChat from "./components/EmptyChat/EmptyChat";
 import Chat from "./components/Chat/Chat";
 import MyProfile from "./components/MyProfile/MyProfile";
 import UserProfile from "./components/UserProfile/UserProfile";
+import FriendsList from "./components/FriendsList/FriendsList";
 
 const routes = [
   {
@@ -31,6 +32,7 @@ const routes = [
             path: "users",
             children: [{ path: ":username", element: <UserProfile /> }],
           },
+          { path: "friends", element: <FriendsList /> },
         ],
       },
     ],
