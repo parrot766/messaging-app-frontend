@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getMyFriends } from "../../services/friendsService";
+import { deleteFriend, getMyFriends } from "../../services/friendsService";
 import FriendCard from "../FriendCard/FriendCard";
 
 function FriendsList() {
@@ -17,10 +17,24 @@ function FriendsList() {
     getFriends();
   }, []);
 
+  async function handleUnfriend(username) {
+    try {
+      await deleteFriend(username);
+
+      setFriends((prev) => prev.filter((friend) => friend.name !== username));
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return (
     <div>
       {friends.map((friend) => (
-        <FriendCard name={friend.name} avatarUrl={friend.avatarUrl} />
+        <FriendCard
+          name={friend.name}
+          avatarUrl={friend.avatarUrl}
+          unfriend={() => handleUnfriend(friend.name)}
+        />
       ))}
     </div>
   );
