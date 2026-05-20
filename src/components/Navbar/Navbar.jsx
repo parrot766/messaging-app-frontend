@@ -5,6 +5,7 @@ function Navbar() {
   return (
     <nav className={style.nav}>
       <Link to="/chats">Chats</Link>
+      <Link to="/friends">Friends</Link>
       <Link to="/profile">Profile</Link>
     </nav>
   );
