@@ -27,7 +27,9 @@ function FriendsList() {
     }
   }
 
-  return (
+  return friends.length === 0 ? (
+    <div>You have no friends yet :(</div>
+  ) : (
     <div>
       {friends.map((friend) => (
         <FriendCard
