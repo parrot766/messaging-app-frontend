@@ -32,6 +32,24 @@ export async function postAcceptFriendRequest(requestId) {
   }
 }
 
+export async function postRejectFriendRequest(requestId) {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/friend-requests/${requestId}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+      method: "DELETE",
+    },
+  );
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+}
+
 export async function getMyFriends() {
   const token = localStorage.getItem("token");
 
