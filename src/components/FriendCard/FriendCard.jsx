@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import style from "./FriendCard.module.css";
 
-function FriendCard({ name, avatarUrl, unfriend }) {
+function FriendCard({ name, avatarUrl, unfriend, openChat }) {
   return (
     <div className={style["friend-card"]}>
       <img
@@ -12,7 +12,7 @@ function FriendCard({ name, avatarUrl, unfriend }) {
       <div>
         <Link to={`/users/${name}`}>{name}</Link>
         <div className={style.buttons}>
-          <button>Open chat</button>
+          <button onClick={openChat}>Open chat</button>
           <button onClick={unfriend}>Unfriend</button>
         </div>
       </div>
