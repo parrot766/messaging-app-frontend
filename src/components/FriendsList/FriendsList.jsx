@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import { deleteFriend, getMyFriends } from "../../services/friendsService";
 import FriendCard from "../FriendCard/FriendCard";
+import { openChat } from "../../services/ChatService";
+import { useNavigate } from "react-router";
 
 function FriendsList() {
   const [friends, setFriends] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function getFriends() {
@@ -27,6 +30,15 @@ function FriendsList() {
     }
   }
 
+  async function handleOpenChat(memberName) {
+    try {
+      const chat = await openChat(memberName);
+      navigate(`/chats/${chat.uuid}`);
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   return friends.length === 0 ? (
     <div>You have no friends yet :(</div>
   ) : (
@@ -36,6 +48,7 @@ function FriendsList() {
           name={friend.name}
           avatarUrl={friend.avatarUrl}
           unfriend={() => handleUnfriend(friend.name)}
+          openChat={() => handleOpenChat(friend.name)}
         />
       ))}
     </div>
