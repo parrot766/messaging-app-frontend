@@ -7,6 +7,7 @@ import {
 import {
   getMyFriendRequests,
   postAcceptFriendRequest,
+  postRejectFriendRequest,
 } from "../../services/friendsService";
 import FriendRequestCard from "../FriendRequestCard/FriendRequestCard";
 
@@ -45,6 +46,17 @@ function MyProfile() {
   async function handleAcceptFriendRequest(requestId) {
     try {
       await postAcceptFriendRequest(requestId);
+      setFriendRequests((prev) =>
+        prev.filter((request) => request.id !== requestId),
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async function handleRejectFriendRequest(requestId) {
+    try {
+      await postRejectFriendRequest(requestId);
       setFriendRequests((prev) =>
         prev.filter((request) => request.id !== requestId),
       );
@@ -131,6 +143,7 @@ function MyProfile() {
                 avatarUrl={request.requester.avatarUrl}
                 createdAt={request.createdAt}
                 onAccept={() => handleAcceptFriendRequest(request.id)}
+                onReject={() => handleRejectFriendRequest(request.id)}
               />
             ))}
           </div>
