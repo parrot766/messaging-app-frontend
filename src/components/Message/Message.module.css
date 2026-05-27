@@ -1,0 +1,11 @@
+.ownMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.friendMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
