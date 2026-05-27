@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { getChatMessages, sendMessage } from "../../services/ChatService";
 import { useLocation, useParams } from "react-router";
 import Message from "../Message/Message";
+import { useAuth } from "../../context/AuthContext";
 
 function Chat() {
+  const { user } = useAuth();
   const [messages, setMessages] = useState([]);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
@@ -44,7 +46,12 @@ function Chat() {
       <div className="chat">
         <div>
           {messages.map((message) => (
-            <Message key={message.id} message={message} />
+            <Message
+              key={message.id}
+              content={message.content}
+              createdAt={message.createdAt}
+              isOwnMessage={message.senderId === user.id}
+            />
           ))}
         </div>
       </div>
