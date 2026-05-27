@@ -1,8 +1,10 @@
-function Message({ message }) {
+import style from "./Message.module.css";
+
+function Message({ content, createdAt, isOwnMessage }) {
   return (
-    <div>
-      <div>{message.content}</div>
-      <div>{message.createdAt}</div>
+    <div className={isOwnMessage ? style.ownMessage : style.friendMessage}>
+      <div>{content}</div>
+      <div>{createdAt}</div>
     </div>
   );
 }
