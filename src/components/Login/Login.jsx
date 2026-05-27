@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { postLogin } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
 
 function Login() {
+  const { login } = useAuth();
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
@@ -14,6 +16,8 @@ function Login() {
 
     try {
       const data = await postLogin(name, password);
+
+      login(data.user);
 
       localStorage.setItem("token", data.token);
       navigate("/chats");
