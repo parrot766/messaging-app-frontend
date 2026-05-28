@@ -34,7 +34,11 @@ function ChatList() {
             );
             return (
               <Link to={`${chat.uuid}`}>
-                <ChatCard key={chat.id} recipient={recipient.name} />
+                <ChatCard
+                  key={chat.id}
+                  recipient={recipient.name}
+                  avatarUrl={recipient.avatarUrl}
+                />
               </Link>
             );
           })}

@@ -1,7 +1,10 @@
-function ChatCard({ recipient }) {
+function ChatCard({ recipient, avatarUrl }) {
   return (
     <div>
-      <div>{recipient}</div>
+      <div>
+        <img src={avatarUrl} />
+        <div>{recipient}</div>
+      </div>
     </div>
   );
 }
