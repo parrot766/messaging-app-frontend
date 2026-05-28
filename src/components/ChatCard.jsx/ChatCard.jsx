@@ -1,7 +1,7 @@
 function ChatCard({ recipient }) {
   return (
     <div>
-      <div>{recipient.name}</div>
+      <div>{recipient}</div>
     </div>
   );
 }
