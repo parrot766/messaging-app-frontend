@@ -15,6 +15,23 @@ export async function getMyChats() {
   return data.chats;
 }
 
+export async function getCurrentChat(chatUuid) {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/chat/${chatUuid}`, {
+    mode: "cors",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+
+  return data.chat;
+}
+
 export async function getChatMessages(chatUuid) {
   const token = localStorage.getItem("token");
 

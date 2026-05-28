@@ -1,29 +1,29 @@
 import { useEffect, useState } from "react";
-import { getChatMessages, sendMessage } from "../../services/ChatService";
-import { useLocation, useParams } from "react-router";
+import { getCurrentChat, sendMessage } from "../../services/ChatService";
+import { useParams } from "react-router";
 import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
 
 function Chat() {
   const { user } = useAuth();
-  const [messages, setMessages] = useState([]);
+  const [chat, setChat] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
-  const location = useLocation();
-  const recipient = location.state?.recipient;
+  const recipient = chat?.members.find((member) => member.id !== user.id);
 
   useEffect(() => {
-    async function getMessages() {
+    async function getChat() {
       try {
-        const messages = await getChatMessages(chatUuid);
-        setMessages(messages);
+        const chat = await getCurrentChat(chatUuid);
+
+        setChat(chat);
       } catch (error) {
         console.log(error);
       }
     }
 
-    getMessages();
+    getChat();
   }, [chatUuid]);
 
   async function handleSendMessage() {
@@ -45,7 +45,7 @@ function Chat() {
         <div>options</div>
       </div>
       <div className={style.chatMessages}>
-        {messages.map((message) => (
+        {chat?.messages.map((message) => (
           <Message
             key={message.id}
             content={message.content}
