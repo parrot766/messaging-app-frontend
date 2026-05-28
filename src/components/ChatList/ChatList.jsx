@@ -13,7 +13,7 @@ function ChatList() {
     async function getChats() {
       try {
         const chats = await getMyChats();
-        console.log(chats);
+
         setChats(chats);
       } catch (error) {
         console.error(error);
