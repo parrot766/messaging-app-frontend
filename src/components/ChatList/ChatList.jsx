@@ -29,16 +29,12 @@ function ChatList() {
         <h2>Chats</h2>
         <div className="chat-list">
           {chats.map((chat) => {
+            const recipient = chat.members.find(
+              (member) => member.id !== user.id,
+            );
             return (
               <Link to={`${chat.uuid}`}>
-                <ChatCard
-                  key={chat.id}
-                  recipient={
-                    chat.members[0].id !== user.id
-                      ? chat.members[0].name
-                      : chat.members[1].name
-                  }
-                />
+                <ChatCard key={chat.id} recipient={recipient.name} />
               </Link>
             );
           })}
