@@ -44,17 +44,15 @@ function Chat() {
         <div>{recipient ? recipient.name : "Loading..."}</div>
         <div>options</div>
       </div>
-      <div className="chat">
-        <div className={style.chatMessages}>
-          {messages.map((message) => (
-            <Message
-              key={message.id}
-              content={message.content}
-              createdAt={message.createdAt}
-              isOwnMessage={message.senderId === user.id}
-            />
-          ))}
-        </div>
+      <div className={style.chatMessages}>
+        {messages.map((message) => (
+          <Message
+            key={message.id}
+            content={message.content}
+            createdAt={message.createdAt}
+            isOwnMessage={message.senderId === user.id}
+          />
+        ))}
       </div>
       <div className="message-input">
         <input
