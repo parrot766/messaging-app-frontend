@@ -39,7 +39,7 @@ function Chat() {
   }
 
   return (
-    <div>
+    <div className={style.chat}>
       <div className={style.topBar}>
         <div>{recipient ? recipient.name : "Loading..."}</div>
         <div>options</div>
