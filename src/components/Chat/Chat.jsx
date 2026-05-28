@@ -3,6 +3,7 @@ import { getChatMessages, sendMessage } from "../../services/ChatService";
 import { useLocation, useParams } from "react-router";
 import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
+import style from "./Chat.module.css";
 
 function Chat() {
   const { user } = useAuth();
@@ -44,7 +45,7 @@ function Chat() {
         <div>options</div>
       </div>
       <div className="chat">
-        <div>
+        <div className={style.chatMessages}>
           {messages.map((message) => (
             <Message
               key={message.id}
