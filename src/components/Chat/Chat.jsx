@@ -31,7 +31,7 @@ function Chat() {
 
     try {
       const message = await sendMessage(chatUuid, content);
-      setMessages((prevMsgs) => [...prevMsgs, message]);
+      setChat((prev) => ({ ...prev, messages: [...prev.messages, message] }));
       setContent("");
     } catch (error) {
       console.error(error);
