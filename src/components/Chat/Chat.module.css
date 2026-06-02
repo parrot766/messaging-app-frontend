@@ -5,7 +5,6 @@
 }
 
 .chatMessages {
-  gap: 10px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -15,4 +14,11 @@
 .topBar {
   display: flex;
   justify-content: space-between;
+}
+
+.messagesWrapper {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
