@@ -7,7 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
   useEffect(() => {
     async function getChats() {
@@ -22,6 +22,8 @@ function ChatList() {
 
     getChats();
   }, []);
+
+  if (loading) return <div>Loading...</div>;
 
   return (
     <div className={style["chat-list"]}>
