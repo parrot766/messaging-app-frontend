@@ -1,10 +1,15 @@
 import { Navigate, Outlet, useLocation } from "react-router";
+import { useAuth } from "../context/AuthContext";
 
 function RequireAuth() {
-  const token = localStorage.getItem("token");
+  const { user, loading } = useAuth();
   const location = useLocation();
 
-  if (!token) {
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!user) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
 
