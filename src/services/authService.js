@@ -31,3 +31,20 @@ export async function postSignup(email, name, password) {
 
   return data;
 }
+
+export async function getMe() {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/me`, {
+    mode: "cors",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+
+  return data;
+}
