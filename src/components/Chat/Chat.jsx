@@ -6,7 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
 
 function Chat() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const [chat, setChat] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
@@ -37,6 +37,8 @@ function Chat() {
       console.error(error);
     }
   }
+
+  if (loading) return <div>Loading...</div>;
 
   return (
     <div className={style.chat}>
