@@ -1,6 +1,7 @@
+import { apiFetch } from "./api";
+
 export async function postLogin(name, password) {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
-    mode: "cors",
+  const res = await apiFetch("/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, password }),
@@ -16,8 +17,7 @@ export async function postLogin(name, password) {
 }
 
 export async function postSignup(email, name, password) {
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/signup`, {
-    mode: "cors",
+  const res = await apiFetch("/auth/signup", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, name, password }),
@@ -35,10 +35,7 @@ export async function postSignup(email, name, password) {
 export async function getMe() {
   const token = localStorage.getItem("token");
 
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/me`, {
-    mode: "cors",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await apiFetch("/auth/me");
 
   const data = await res.json();
 

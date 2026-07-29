@@ -1,9 +1,7 @@
-export async function getMyFriendRequests() {
-  const token = localStorage.getItem("token");
+import { apiFetch } from "./api";
 
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/friend-requests`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+export async function getMyFriendRequests() {
+  const res = await apiFetch("/friend-requests");
 
   const data = await res.json();
 
@@ -15,15 +13,9 @@ export async function getMyFriendRequests() {
 }
 
 export async function postAcceptFriendRequest(requestId) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/friend-requests/${requestId}/accept`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-      method: "POST",
-    },
-  );
+  const res = await apiFetch(`/friend-requests/${requestId}/accept`, {
+    method: "POST",
+  });
 
   const data = await res.json();
 
@@ -33,15 +25,9 @@ export async function postAcceptFriendRequest(requestId) {
 }
 
 export async function postRejectFriendRequest(requestId) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/friend-requests/${requestId}`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-      method: "DELETE",
-    },
-  );
+  const res = await apiFetch(`/friend-requests/${requestId}`, {
+    method: "DELETE",
+  });
 
   const data = await res.json();
 
@@ -51,11 +37,7 @@ export async function postRejectFriendRequest(requestId) {
 }
 
 export async function getMyFriends() {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/friends`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await apiFetch("/friends");
 
   const data = await res.json();
 
@@ -67,15 +49,9 @@ export async function getMyFriends() {
 }
 
 export async function deleteFriend(username) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/friends/${username}`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-      method: "DELETE",
-    },
-  );
+  const res = await apiFetch(`/friends/${username}`, {
+    method: "DELETE",
+  });
 
   let data = null;
   const contentType = res.headers.get("content-type") || "";

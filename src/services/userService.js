@@ -1,10 +1,7 @@
-export async function getMyProfile() {
-  const token = localStorage.getItem("token");
+import { apiFetch } from "./api";
 
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/user/me`, {
-    mode: "cors",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+export async function getMyProfile() {
+  const res = await apiFetch("/user/me");
 
   const data = await res.json();
 
@@ -16,15 +13,9 @@ export async function getMyProfile() {
 }
 
 export async function patchMyProfile(updates) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/user/me`, {
-    mode: "cors",
+  const res = await apiFetch("/user/me", {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(updates),
   });
 
@@ -38,17 +29,11 @@ export async function patchMyProfile(updates) {
 }
 
 export async function updateMyAvatar(avatar) {
-  const token = localStorage.getItem("token");
-
   const formData = new FormData();
   formData.append("avatar", avatar);
 
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/user/me/avatar`, {
-    mode: "cors",
+  const res = await apiFetch("/user/me/avatar", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     body: formData,
   });
 

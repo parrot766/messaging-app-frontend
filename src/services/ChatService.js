@@ -1,10 +1,7 @@
-export async function getMyChats() {
-  const token = localStorage.getItem("token");
+import { apiFetch } from "./api";
 
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/chat`, {
-    mode: "cors",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+export async function getMyChats() {
+  const res = await apiFetch("/chat");
 
   const data = await res.json();
 
@@ -16,12 +13,7 @@ export async function getMyChats() {
 }
 
 export async function getCurrentChat(chatUuid) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/chat/${chatUuid}`, {
-    mode: "cors",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await apiFetch(`/chat/${chatUuid}`);
 
   const data = await res.json();
 
@@ -33,12 +25,7 @@ export async function getCurrentChat(chatUuid) {
 }
 
 export async function getChatMessages(chatUuid) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/chat/${chatUuid}`, {
-    mode: "cors",
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await apiFetch(`/chat/${chatUuid}`);
 
   const data = await res.json();
 
@@ -50,15 +37,9 @@ export async function getChatMessages(chatUuid) {
 }
 
 export async function openChat(memberName) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/chat`, {
-    mode: "cors",
+  const res = await apiFetch("/chat", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ memberName }),
   });
 
@@ -72,15 +53,9 @@ export async function openChat(memberName) {
 }
 
 export async function sendMessage(chatUuid, content) {
-  const token = localStorage.getItem("token");
-
-  const res = await fetch(`${import.meta.env.VITE_API_URL}/message`, {
-    mode: "cors",
+  const res = await apiFetch("/message", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chatUuid, content }),
   });
 
