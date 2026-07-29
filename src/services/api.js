@@ -1,3 +1,9 @@
+let logoutHandler = null;
+
+export function setLogoutHandler(handler) {
+  logoutHandler = handler;
+}
+
 export async function apiFetch(endpoint, options = {}) {
   const token = localStorage.getItem("token");
 
@@ -18,7 +24,8 @@ export async function apiFetch(endpoint, options = {}) {
     endpoint === "/auth/login" || endpoint === "/auth/signup";
 
   if (response.status === 401 && !isAuthEndpoint) {
-    window.dispatchEvent(new Event("unauthorized"));
+    logoutHandler?.();
+    throw new Error("UNAUTHORIZED");
   }
 
   return response;
