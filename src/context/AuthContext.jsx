@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { getMe } from "../services/authService";
+import { setLogoutHandler } from "../services/api";
 
 const AuthContext = createContext();
 
@@ -20,7 +21,11 @@ export function AuthProvider({ children }) {
         const user = await getMe();
         setUser(user);
       } catch (error) {
-        logout();
+        if (error.message === "UNAUTHORIZED") {
+          logout();
+        } else {
+          console.error(error);
+        }
       } finally {
         setLoading(false);
       }
@@ -28,6 +33,10 @@ export function AuthProvider({ children }) {
 
     restoreSession();
   }, []);
+
+  useEffect(() => {
+    setLogoutHandler(logout);
+  }, [logout]);
 
   function login(user, token) {
     localStorage.setItem("token", token);
