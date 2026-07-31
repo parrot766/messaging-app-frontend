@@ -7,6 +7,8 @@ import style from "./Chat.module.css";
 
 function Chat() {
   const { user, loading } = useAuth();
+  const [sending, setSending] = useState(false);
+  const [loadingMessages, setLoadingMessages] = useState(true);
   const [chat, setChat] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
@@ -20,6 +22,8 @@ function Chat() {
         setChat(chat);
       } catch (error) {
         console.log(error);
+      } finally {
+        setLoadingMessages(false);
       }
     }
 
@@ -29,12 +33,16 @@ function Chat() {
   async function handleSendMessage() {
     if (!content.trim()) return;
 
+    setSending(true);
+
     try {
       const message = await sendMessage(chatUuid, content);
       setChat((prev) => ({ ...prev, messages: [...prev.messages, message] }));
       setContent("");
     } catch (error) {
       console.error(error);
+    } finally {
+      setSending(false);
     }
   }
 
@@ -48,14 +56,18 @@ function Chat() {
       </div>
       <div className={style.chatMessages}>
         <div className={style.messagesWrapper}>
-          {chat?.messages.map((message) => (
-            <Message
-              key={message.id}
-              content={message.content}
-              createdAt={message.createdAt}
-              isOwnMessage={message.senderId === user.id}
-            />
-          ))}
+          {loadingMessages ? (
+            <div>Loading messages...</div>
+          ) : (
+            chat?.messages.map((message) => (
+              <Message
+                key={message.id}
+                content={message.content}
+                createdAt={message.createdAt}
+                isOwnMessage={message.senderId === user.id}
+              />
+            ))
+          )}
         </div>
       </div>
       <div className="message-input">
@@ -71,8 +83,11 @@ function Chat() {
             }
           }}
         />
-        <button onClick={handleSendMessage} disabled={!content.trim()}>
-          Send
+        <button
+          onClick={handleSendMessage}
+          disabled={sending || !content.trim()}
+        >
+          {sending ? "Sending..." : "Send"}
         </button>
       </div>
     </div>
