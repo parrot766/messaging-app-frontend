@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
+  const [loadingChats, setLoadingChats] = useState(true);
   const { user, loading } = useAuth();
 
   useEffect(() => {
@@ -17,6 +18,8 @@ function ChatList() {
         setChats(chats);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoadingChats(false);
       }
     }
 
@@ -30,20 +33,23 @@ function ChatList() {
       <div>
         <h2>Chats</h2>
         <div className="chat-list">
-          {chats.map((chat) => {
-            const recipient = chat.members.find(
-              (member) => member.id !== user.id,
-            );
-            return (
-              <Link to={`${chat.uuid}`}>
-                <ChatCard
-                  key={chat.id}
-                  recipient={recipient.name}
-                  avatarUrl={recipient.avatarUrl}
-                />
-              </Link>
-            );
-          })}
+          {loadingChats ? (
+            <div>Loading chats...</div>
+          ) : (
+            chats.map((chat) => {
+              const recipient = chat.members.find(
+                (member) => member.id !== user.id,
+              );
+              return (
+                <Link to={`${chat.uuid}`} key={chat.id}>
+                  <ChatCard
+                    recipient={recipient.name}
+                    avatarUrl={recipient.avatarUrl}
+                  />
+                </Link>
+              );
+            })
+          )}
         </div>
       </div>
       <Outlet />
