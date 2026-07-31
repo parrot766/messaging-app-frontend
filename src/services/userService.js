@@ -12,6 +12,18 @@ export async function getMyProfile() {
   return data.user;
 }
 
+export async function getUserProfile(username) {
+  const res = await apiFetch(`/user/${username}`);
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+
+  return data;
+}
+
 export async function patchMyProfile(updates) {
   const res = await apiFetch("/user/me", {
     method: "PATCH",
