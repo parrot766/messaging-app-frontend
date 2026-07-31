@@ -5,6 +5,7 @@ import { openChat } from "../../services/ChatService";
 import { useNavigate } from "react-router";
 
 function FriendsList() {
+  const [loadingFriends, setLoadingFriends] = useState(true);
   const [friends, setFriends] = useState([]);
   const navigate = useNavigate();
 
@@ -14,6 +15,8 @@ function FriendsList() {
         setFriends(await getMyFriends());
       } catch (error) {
         console.log(error);
+      } finally {
+        setLoadingFriends(false);
       }
     }
 
@@ -39,7 +42,9 @@ function FriendsList() {
     }
   }
 
-  return friends.length === 0 ? (
+  return loadingFriends ? (
+    <div>Loading friends...</div>
+  ) : friends.length === 0 ? (
     <div>You have no friends yet :(</div>
   ) : (
     <div>
