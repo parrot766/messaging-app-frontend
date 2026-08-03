@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { getUserProfile } from "../../services/userService";
 import { useParams } from "react-router";
+import { postSendFriendRequest } from "../../services/friendsService";
 
 function UserProfile() {
   const { user, loading } = useAuth();
   const [loadingProfile, setLoadingProfile] = useState(true);
+  const [sendingRequest, setSendingRequest] = useState(false);
   const [profileOwner, setProfileOwner] = useState({});
   const { username } = useParams();
 
@@ -24,6 +26,17 @@ function UserProfile() {
     getUserData(username);
   }, []);
 
+  async function handleAddFriend() {
+    try {
+      setSendingRequest(true);
+      await postSendFriendRequest(username);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setSendingRequest(false);
+    }
+  }
+
   return loadingProfile ? (
     <div>Loading profile...</div>
   ) : (
@@ -32,6 +45,11 @@ function UserProfile() {
       <div>
         <img src={profileOwner.avatarUrl} />
         <div>{profileOwner.bio}</div>
+      </div>
+      <div>
+        <button disabled={sendingRequest} onClick={handleAddFriend}>
+          {sendingRequest ? "Sending..." : "Add as friend"}
+        </button>
       </div>
     </div>
   );

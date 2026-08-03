@@ -12,6 +12,20 @@ export async function getMyFriendRequests() {
   return data.requests;
 }
 
+export async function postSendFriendRequest(friendName) {
+  const res = await apiFetch("/friend-requests", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ friendName }),
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw data;
+  }
+}
+
 export async function postAcceptFriendRequest(requestId) {
   const res = await apiFetch(`/friend-requests/${requestId}/accept`, {
     method: "POST",
