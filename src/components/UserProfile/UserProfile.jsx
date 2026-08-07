@@ -41,15 +41,28 @@ function UserProfile() {
     <div>Loading profile...</div>
   ) : (
     <div>
-      <h2>{profileOwner.name}'s Profile</h2>
+      <h2>{profileOwner.username}'s Profile</h2>
       <div>
         <img src={profileOwner.avatarUrl} />
         <div>{profileOwner.bio}</div>
       </div>
       <div>
-        <button disabled={sendingRequest} onClick={handleAddFriend}>
-          {sendingRequest ? "Sending..." : "Add as friend"}
-        </button>
+        {profileOwner.friendshipStatus === "FRIENDS" && <div>Friends</div>}
+        {profileOwner.friendshipStatus === "REQUEST_SENT" && (
+          <div>Request sent</div>
+        )}
+        {profileOwner.friendshipStatus === "REQUEST_RECEIVED" && (
+          <div>
+            <button>Accept</button>
+            <button>Reject</button>
+          </div>
+        )}
+
+        {profileOwner.friendshipStatus === "NONE" && (
+          <button disabled={sendingRequest} onClick={handleAddFriend}>
+            {sendingRequest ? "Sending..." : "Add as friend"}
+          </button>
+        )}
       </div>
     </div>
   );
