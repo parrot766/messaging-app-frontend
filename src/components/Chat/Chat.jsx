@@ -51,7 +51,7 @@ function Chat() {
   return (
     <div className={style.chat}>
       <div className={style.topBar}>
-        <div>{recipient ? recipient.name : "Loading..."}</div>
+        <div>{recipient ? recipient.profile.username : "Loading..."}</div>
         <div>options</div>
       </div>
       <div className={style.chatMessages}>

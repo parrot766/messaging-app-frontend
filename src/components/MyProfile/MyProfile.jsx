@@ -104,7 +104,7 @@ function MyProfile() {
             onChange={(e) => handleAvatarChange(e)}
           />
         </div>
-        <div>Username: {user.name}</div>
+        <div>Username: {user.username}</div>
         <div>
           {editing ? (
             <div>
@@ -139,8 +139,8 @@ function MyProfile() {
             {friendRequests.map((request) => (
               <FriendRequestCard
                 key={request.id}
-                name={request.requester.name}
-                avatarUrl={request.requester.avatarUrl}
+                name={request.requester.profile.username}
+                avatarUrl={request.requester.profile.avatarUrl}
                 createdAt={request.createdAt}
                 onAccept={() => handleAcceptFriendRequest(request.id)}
                 onReject={() => handleRejectFriendRequest(request.id)}
