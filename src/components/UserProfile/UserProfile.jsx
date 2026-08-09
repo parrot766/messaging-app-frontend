@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { getUserProfile } from "../../services/userService";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { postSendFriendRequest } from "../../services/friendsService";
 
 function UserProfile() {
@@ -47,14 +47,16 @@ function UserProfile() {
         <div>{profileOwner.bio}</div>
       </div>
       <div>
-        {profileOwner.friendshipStatus === "FRIENDS" && <div>Friends</div>}
+        {profileOwner.friendshipStatus === "FRIENDS" && (
+          <div>{`Friends since ${profileOwner.friendship.createdAt}`}</div>
+        )}
         {profileOwner.friendshipStatus === "REQUEST_SENT" && (
           <div>Request sent</div>
         )}
         {profileOwner.friendshipStatus === "REQUEST_RECEIVED" && (
           <div>
-            <button>Accept</button>
-            <button>Reject</button>
+            Friend request received. Manage your friend requests from{" "}
+            <Link to="/profile">your rofile</Link>
           </div>
         )}
 
