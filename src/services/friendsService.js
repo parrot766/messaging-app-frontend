@@ -31,10 +31,8 @@ export async function postAcceptFriendRequest(requestId) {
     method: "POST",
   });
 
-  const data = await res.json();
-
   if (!res.ok) {
-    throw data;
+    throw await res.json();
   }
 }
 
@@ -43,10 +41,8 @@ export async function postRejectFriendRequest(requestId) {
     method: "DELETE",
   });
 
-  const data = await res.json();
-
   if (!res.ok) {
-    throw data;
+    throw await res.json();
   }
 }
 
