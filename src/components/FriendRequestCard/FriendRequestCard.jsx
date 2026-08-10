@@ -1,6 +1,13 @@
 import style from "./FriendRequestCard.module.css";
 
-function FriendRequestCard({ name, avatarUrl, createdAt, onAccept, onReject }) {
+function FriendRequestCard({
+  name,
+  avatarUrl,
+  createdAt,
+  processing,
+  onAccept,
+  onReject,
+}) {
   return (
     <div className={style.request}>
       <div className={style.requester}>
@@ -12,8 +19,12 @@ function FriendRequestCard({ name, avatarUrl, createdAt, onAccept, onReject }) {
         <div>
           <div>{name}</div>
           <div className={style.buttons}>
-            <button onClick={onAccept}>accept</button>
-            <button onClick={onReject}>reject</button>
+            <button disabled={processing} onClick={onAccept}>
+              {processing ? "Processing..." : "Accept"}
+            </button>
+            <button disabled={processing} onClick={onReject}>
+              {processing ? "Processing..." : "Reject"}
+            </button>
           </div>
           <div>Sent {createdAt}</div>
         </div>

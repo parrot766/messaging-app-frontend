@@ -16,6 +16,9 @@ function MyProfile() {
   const [editing, setEditing] = useState(false);
   const [updates, setUpdates] = useState({});
   const [friendRequests, setFriendRequests] = useState([]);
+  const [loadingProfile, setLoadingProfile] = useState(true);
+  const [loadingRequests, setLoadingRequests] = useState(true);
+  const [processingRequestId, setProcessingRequestId] = useState(null);
 
   useEffect(() => {
     async function getUserData() {
@@ -24,6 +27,8 @@ function MyProfile() {
         setUser(data);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoadingProfile(false);
       }
     }
 
@@ -37,6 +42,8 @@ function MyProfile() {
         setFriendRequests(requests);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoadingRequests(false);
       }
     }
 
@@ -44,6 +51,8 @@ function MyProfile() {
   }, []);
 
   async function handleAcceptFriendRequest(requestId) {
+    setProcessingRequestId(requestId);
+
     try {
       await postAcceptFriendRequest(requestId);
       setFriendRequests((prev) =>
@@ -51,10 +60,14 @@ function MyProfile() {
       );
     } catch (error) {
       console.error(error);
+    } finally {
+      setProcessingRequestId(null);
     }
   }
 
   async function handleRejectFriendRequest(requestId) {
+    setProcessingRequestId(requestId);
+
     try {
       await postRejectFriendRequest(requestId);
       setFriendRequests((prev) =>
@@ -62,6 +75,8 @@ function MyProfile() {
       );
     } catch (error) {
       console.error(error);
+    } finally {
+      setProcessingRequestId(null);
     }
   }
 
@@ -142,6 +157,7 @@ function MyProfile() {
                 name={request.requester.profile.username}
                 avatarUrl={request.requester.profile.avatarUrl}
                 createdAt={request.createdAt}
+                processing={processingRequestId === request.id}
                 onAccept={() => handleAcceptFriendRequest(request.id)}
                 onReject={() => handleRejectFriendRequest(request.id)}
               />
