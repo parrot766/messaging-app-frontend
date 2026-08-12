@@ -6,6 +6,8 @@ import { useNavigate } from "react-router";
 
 function FriendsList() {
   const [loadingFriends, setLoadingFriends] = useState(true);
+  const [unfriending, setUnfriending] = useState(null);
+  const [openingChat, setOpeningChat] = useState(false);
   const [friends, setFriends] = useState([]);
   const navigate = useNavigate();
 
@@ -24,21 +26,29 @@ function FriendsList() {
   }, []);
 
   async function handleUnfriend(username) {
+    setUnfriending(username);
+
     try {
       await deleteFriend(username);
 
       setFriends((prev) => prev.filter((friend) => friend.name !== username));
     } catch (error) {
       console.log(error);
+    } finally {
+      setUnfriending(null);
     }
   }
 
   async function handleOpenChat(memberName) {
+    setOpeningChat(true);
+
     try {
       const chat = await openChat(memberName);
       navigate(`/chats/${chat.uuid}`);
     } catch (error) {
       console.log(error);
+    } finally {
+      setOpeningChat(false);
     }
   }
 
@@ -55,6 +65,8 @@ function FriendsList() {
           avatarUrl={friend.profile.avatarUrl}
           unfriend={() => handleUnfriend(friend.profile.username)}
           openChat={() => handleOpenChat(friend.profile.username)}
+          openingChat={openingChat}
+          unfriending={unfriending}
         />
       ))}
     </div>
