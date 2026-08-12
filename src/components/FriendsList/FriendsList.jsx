@@ -50,6 +50,7 @@ function FriendsList() {
     <div>
       {friends.map((friend) => (
         <FriendCard
+          key={friend.profile.userId}
           name={friend.profile.username}
           avatarUrl={friend.profile.avatarUrl}
           unfriend={() => handleUnfriend(friend.profile.username)}
