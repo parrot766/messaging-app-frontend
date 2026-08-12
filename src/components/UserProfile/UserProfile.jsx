@@ -34,6 +34,11 @@ function UserProfile() {
     try {
       setSendingRequest(true);
       await postSendFriendRequest(username);
+
+      setProfileOwner((prev) => ({
+        ...prev,
+        friendshipStatus: "REQUEST_SENT",
+      }));
     } catch (error) {
       console.error(error);
     } finally {
