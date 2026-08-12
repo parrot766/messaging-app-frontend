@@ -103,8 +103,12 @@ function MyProfile() {
     }
   }
 
+  if (loadingProfile) {
+    return <div>Loading profile...</div>;
+  }
+
   if (!user) {
-    return <div>Loading...</div>;
+    return <div>Unable to load profile</div>;
   }
 
   return (
@@ -150,19 +154,23 @@ function MyProfile() {
         </div>
         <div>
           <div>Friend requests:</div>
-          <div>
-            {friendRequests.map((request) => (
-              <FriendRequestCard
-                key={request.id}
-                name={request.requester.profile.username}
-                avatarUrl={request.requester.profile.avatarUrl}
-                createdAt={request.createdAt}
-                processing={processingRequestId === request.id}
-                onAccept={() => handleAcceptFriendRequest(request.id)}
-                onReject={() => handleRejectFriendRequest(request.id)}
-              />
-            ))}
-          </div>
+          {loadingRequests ? (
+            <div>Loading requests...</div>
+          ) : (
+            <div>
+              {friendRequests.map((request) => (
+                <FriendRequestCard
+                  key={request.id}
+                  name={request.requester.profile.username}
+                  avatarUrl={request.requester.profile.avatarUrl}
+                  createdAt={request.createdAt}
+                  processing={processingRequestId === request.id}
+                  onAccept={() => handleAcceptFriendRequest(request.id)}
+                  onReject={() => handleRejectFriendRequest(request.id)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
