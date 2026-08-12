@@ -9,6 +9,7 @@ function UserProfile() {
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [sendingRequest, setSendingRequest] = useState(false);
   const [profileOwner, setProfileOwner] = useState({});
+  const [profileNotFound, setProfileNotFound] = useState(false);
   const { username } = useParams();
 
   useEffect(() => {
@@ -17,6 +18,9 @@ function UserProfile() {
         const data = await getUserProfile(username);
         setProfileOwner(data);
       } catch (error) {
+        if (error.status === 404) {
+          setProfileNotFound(true);
+        }
         console.error(error);
       } finally {
         setLoadingProfile(false);
@@ -35,6 +39,10 @@ function UserProfile() {
     } finally {
       setSendingRequest(false);
     }
+  }
+
+  if (profileNotFound) {
+    return <div>User not found</div>;
   }
 
   return loadingProfile ? (

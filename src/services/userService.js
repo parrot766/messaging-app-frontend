@@ -18,7 +18,9 @@ export async function getUserProfile(username) {
   const data = await res.json();
 
   if (!res.ok) {
-    throw data;
+    const error = new Error(data.error);
+    error.status = res.status;
+    throw error;
   }
 
   return data;
