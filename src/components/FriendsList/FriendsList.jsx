@@ -31,7 +31,9 @@ function FriendsList() {
     try {
       await deleteFriend(username);
 
-      setFriends((prev) => prev.filter((friend) => friend.name !== username));
+      setFriends((prev) =>
+        prev.filter((friend) => friend.profile.username !== username),
+      );
     } catch (error) {
       console.log(error);
     } finally {
