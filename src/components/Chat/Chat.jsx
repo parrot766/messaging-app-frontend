@@ -12,7 +12,9 @@ function Chat() {
   const [chat, setChat] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
-  const recipient = chat?.members.find((member) => member.id !== user.id);
+  const recipient = chat?.members.find(
+    (member) => member.profile.userId !== user.id,
+  );
 
   useEffect(() => {
     async function getChat() {
