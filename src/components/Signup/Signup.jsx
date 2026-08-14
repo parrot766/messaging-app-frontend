@@ -7,11 +7,13 @@ function Signup() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
     setErrors({});
+    setSubmitting(true);
 
     try {
       await postSignup(email, name, password);
@@ -24,6 +26,8 @@ function Signup() {
       }
 
       setErrors(fieldErrors);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -67,7 +71,9 @@ function Signup() {
             />
             {errors.password && <p>{errors.password}</p>}
           </div>
-          <button>Sign up</button>
+          <button disabled={submitting}>
+            {submitting ? "Creating account..." : "Sign up"}
+          </button>
         </form>
       </div>
     </>
