@@ -8,11 +8,13 @@ function Login() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
     setErrors({});
+    setSubmitting(true);
 
     try {
       const data = await postLogin(name, password);
@@ -28,6 +30,8 @@ function Login() {
       }
 
       setErrors(fieldErrors);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -57,7 +61,9 @@ function Login() {
               required
             />
           </div>
-          <button>Login</button>
+          <button disabled={submitting}>
+            {submitting ? "Loggin in..." : "Login"}
+          </button>
           {errors._form && <p>{errors._form}</p>}
         </form>
         <div>
