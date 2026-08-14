@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   getMyProfile,
-  patchMyProfile,
+  updateMyBio,
   updateMyAvatar,
 } from "../../services/userService";
 import {
@@ -13,8 +13,9 @@ import FriendRequestCard from "../FriendRequestCard/FriendRequestCard";
 
 function MyProfile() {
   const [user, setUser] = useState(null);
-  const [editing, setEditing] = useState(false);
-  const [updates, setUpdates] = useState({});
+  const [editingBio, setEditingBio] = useState(false);
+  const [bio, setBio] = useState("");
+  const [updatingBio, setUpdatingBio] = useState(false);
   const [friendRequests, setFriendRequests] = useState([]);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [loadingRequests, setLoadingRequests] = useState(true);
@@ -81,14 +82,18 @@ function MyProfile() {
     }
   }
 
-  async function handleSubmitClick() {
+  async function handleUpdateBio() {
+    setUpdatingBio(true);
+
     try {
-      const updatedUser = await patchMyProfile(updates);
-      setEditing(false);
+      const updatedUser = await updateMyBio(bio);
+      setEditingBio(false);
       setUser(updatedUser);
-      setUpdates({});
+      setBio("");
     } catch (error) {
       console.log(error);
+    } finally {
+      setUpdatingBio(false);
     }
   }
 
@@ -134,29 +139,29 @@ function MyProfile() {
         )}
         <div>Username: {user.username}</div>
         <div>
-          {editing ? (
+          {editingBio ? (
             <div>
               <label htmlFor="bio">Bio</label>
               <input
                 type="text"
                 id="bio"
-                value={updates.bio}
-                onChange={(e) => {
-                  setUpdates((prev) => ({ ...prev, bio: e.target.value }));
-                }}
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
               />
-              <button onClick={handleSubmitClick}>Submit</button>
+              <button disabled={updatingBio} onClick={handleUpdateBio}>
+                Update bio
+              </button>
             </div>
           ) : (
             <div>
               <div>Bio: {user.bio}</div>
               <button
                 onClick={() => {
-                  setUpdates({ bio: user.bio });
-                  setEditing(!editing);
+                  setBio(user.bio);
+                  setEditingBio(true);
                 }}
               >
-                Edit
+                Edit bio
               </button>
             </div>
           )}

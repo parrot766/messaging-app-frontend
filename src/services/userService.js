@@ -26,11 +26,11 @@ export async function getUserProfile(username) {
   return data;
 }
 
-export async function patchMyProfile(updates) {
+export async function updateMyBio(bio) {
   const res = await apiFetch("/user/me", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(updates),
+    body: JSON.stringify({ bio }),
   });
 
   const data = await res.json();
