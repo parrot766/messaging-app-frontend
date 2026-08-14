@@ -170,6 +170,8 @@ function MyProfile() {
           <div>Friend requests:</div>
           {loadingRequests ? (
             <div>Loading requests...</div>
+          ) : friendRequests.length === 0 ? (
+            <div>No friend requests</div>
           ) : (
             <div>
               {friendRequests.map((request) => (
