@@ -19,6 +19,7 @@ function MyProfile() {
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [loadingRequests, setLoadingRequests] = useState(true);
   const [processingRequestId, setProcessingRequestId] = useState(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   useEffect(() => {
     async function getUserData() {
@@ -92,6 +93,8 @@ function MyProfile() {
   }
 
   async function handleAvatarChange(e) {
+    setUploadingAvatar(true);
+
     try {
       const file = e.target.files[0];
       if (!file) return;
@@ -100,6 +103,8 @@ function MyProfile() {
       setUser(updatedUser);
     } catch (error) {
       console.error(error);
+    } finally {
+      setUploadingAvatar(false);
     }
   }
 
@@ -115,14 +120,18 @@ function MyProfile() {
     <div>
       <h2>My Profile</h2>
       <div>
-        <div>
-          Avatar: <img src={user.avatarUrl} />
-          <input
-            type="file"
-            accept=".png, .jpg, .jpeg, image/png, image/jpeg"
-            onChange={(e) => handleAvatarChange(e)}
-          />
-        </div>
+        {uploadingAvatar ? (
+          "Uploading avatar..."
+        ) : (
+          <div>
+            Avatar: <img src={user.avatarUrl} />
+            <input
+              type="file"
+              accept=".png, .jpg, .jpeg, image/png, image/jpeg"
+              onChange={(e) => handleAvatarChange(e)}
+            />
+          </div>
+        )}
         <div>Username: {user.username}</div>
         <div>
           {editing ? (
