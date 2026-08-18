@@ -7,13 +7,7 @@ export async function postLogin(name, password) {
     body: JSON.stringify({ name, password }),
   });
 
-  const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
-
-  return data;
+  return res.json();
 }
 
 export async function postSignup(email, name, password) {
@@ -23,25 +17,11 @@ export async function postSignup(email, name, password) {
     body: JSON.stringify({ email, name, password }),
   });
 
-  const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
-
-  return data;
+  return res.json();
 }
 
 export async function getMe() {
-  const token = localStorage.getItem("token");
-
   const res = await apiFetch("/auth/me");
 
-  const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
-
-  return data;
+  return res.json();
 }
