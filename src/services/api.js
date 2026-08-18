@@ -1,3 +1,5 @@
+import ApiError from "../errors/ApiError.js";
+
 let logoutHandler = null;
 
 export function setLogoutHandler(handler) {
@@ -26,6 +28,16 @@ export async function apiFetch(endpoint, options = {}) {
   if (response.status === 401 && !isAuthEndpoint) {
     logoutHandler?.();
     throw new Error("UNAUTHORIZED");
+  }
+
+  if (!response.ok) {
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      throw new ApiError("Validation failed", response.status, data);
+    }
+
+    throw new ApiError(data.error || "Something went wrong", response.status);
   }
 
   return response;
