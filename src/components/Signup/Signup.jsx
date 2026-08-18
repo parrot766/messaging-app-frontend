@@ -8,24 +8,32 @@ function Signup() {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
+
     setErrors({});
+    setFormError("");
     setSubmitting(true);
 
     try {
       await postSignup(email, name, password);
       navigate("/login");
     } catch (error) {
-      const fieldErrors = {};
+      if (error.errors) {
+        console.error(error);
+        const fieldErrors = {};
 
-      for (const err of error) {
-        fieldErrors[err.path] = err.msg;
+        for (const err of error.errors) {
+          fieldErrors[err.path] = err.msg;
+        }
+
+        setErrors(fieldErrors);
+      } else {
+        setFormError(error.message);
       }
-
-      setErrors(fieldErrors);
     } finally {
       setSubmitting(false);
     }
@@ -34,6 +42,7 @@ function Signup() {
   return (
     <>
       <div>
+        {formError && <p>{formError}</p>}
         <form onSubmit={handleSubmit}>
           <div>
             <label htmlFor="email">Email</label>
