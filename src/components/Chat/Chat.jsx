@@ -10,6 +10,8 @@ function Chat() {
   const [sending, setSending] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState(true);
   const [chat, setChat] = useState(null);
+  const [chatError, setChatError] = useState(null);
+  const [sendError, setSendError] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
   const recipient = chat?.members.find(
@@ -18,12 +20,15 @@ function Chat() {
 
   useEffect(() => {
     async function getChat() {
+      setLoadingMessages(true);
+      setChatError(null);
+
       try {
         const chat = await getCurrentChat(chatUuid);
 
         setChat(chat);
       } catch (error) {
-        console.log(error);
+        setChatError(error.message);
       } finally {
         setLoadingMessages(false);
       }
@@ -36,13 +41,14 @@ function Chat() {
     if (!content.trim()) return;
 
     setSending(true);
+    setSendError(null);
 
     try {
       const message = await sendMessage(chatUuid, content);
       setChat((prev) => ({ ...prev, messages: [...prev.messages, message] }));
       setContent("");
     } catch (error) {
-      console.error(error);
+      setSendError(error.message);
     } finally {
       setSending(false);
     }
@@ -60,6 +66,8 @@ function Chat() {
         <div className={style.messagesWrapper}>
           {loadingMessages ? (
             <div>Loading messages...</div>
+          ) : chatError ? (
+            <div>{chatError}</div>
           ) : (
             chat?.messages.map((message) => (
               <Message
@@ -73,6 +81,7 @@ function Chat() {
         </div>
       </div>
       <div className="message-input">
+        {sendError && <p>{sendError}</p>}
         <input
           type="text"
           name="content"
