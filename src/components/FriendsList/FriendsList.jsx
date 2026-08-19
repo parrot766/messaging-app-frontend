@@ -8,15 +8,20 @@ function FriendsList() {
   const [loadingFriends, setLoadingFriends] = useState(true);
   const [unfriending, setUnfriending] = useState(null);
   const [openingChat, setOpeningChat] = useState(false);
+  const [friendsError, setFriendsError] = useState(null);
+  const [unfriendError, setUnfriendError] = useState(null);
+  const [openChatError, setOpenChatError] = useState(null);
   const [friends, setFriends] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
     async function getFriends() {
+      setFriendsError(null);
+
       try {
         setFriends(await getMyFriends());
       } catch (error) {
-        console.log(error);
+        setFriendsError(error.message);
       } finally {
         setLoadingFriends(false);
       }
@@ -27,6 +32,7 @@ function FriendsList() {
 
   async function handleUnfriend(username) {
     setUnfriending(username);
+    setUnfriendError(null);
 
     try {
       await deleteFriend(username);
@@ -35,7 +41,7 @@ function FriendsList() {
         prev.filter((friend) => friend.profile.username !== username),
       );
     } catch (error) {
-      console.log(error);
+      setUnfriendError(error.message);
     } finally {
       setUnfriending(null);
     }
@@ -43,12 +49,13 @@ function FriendsList() {
 
   async function handleOpenChat(memberName) {
     setOpeningChat(true);
+    setOpenChatError(null);
 
     try {
       const chat = await openChat(memberName);
       navigate(`/chats/${chat.uuid}`);
     } catch (error) {
-      console.log(error);
+      setOpenChatError(error.message);
     } finally {
       setOpeningChat(false);
     }
@@ -56,10 +63,14 @@ function FriendsList() {
 
   return loadingFriends ? (
     <div>Loading friends...</div>
+  ) : friendsError ? (
+    <div>{friendsError}</div>
   ) : friends.length === 0 ? (
     <div>You have no friends yet :(</div>
   ) : (
     <div>
+      {unfriendError && <p>{unfriendError}</p>}
+      {openChatError && <p>{openChatError}</p>}
       {friends.map((friend) => (
         <FriendCard
           key={friend.profile.userId}
