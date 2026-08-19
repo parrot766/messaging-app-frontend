@@ -21,14 +21,21 @@ function MyProfile() {
   const [loadingRequests, setLoadingRequests] = useState(true);
   const [processingRequestId, setProcessingRequestId] = useState(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [profileError, setProfileError] = useState(null);
+  const [requestsError, setRequestsError] = useState(null);
+  const [requestActionError, setRequestActionError] = useState(null);
+  const [bioError, setBioError] = useState(null);
+  const [avatarError, setAvatarError] = useState(null);
 
   useEffect(() => {
     async function getUserData() {
+      setProfileError(null);
+
       try {
         const data = await getMyProfile();
         setUser(data);
       } catch (error) {
-        console.error(error);
+        setProfileError(error.message);
       } finally {
         setLoadingProfile(false);
       }
@@ -39,11 +46,13 @@ function MyProfile() {
 
   useEffect(() => {
     async function getFriendRequests() {
+      setRequestsError(null);
+
       try {
         const requests = await getMyFriendRequests();
         setFriendRequests(requests);
       } catch (error) {
-        console.error(error);
+        setRequestsError(error.message);
       } finally {
         setLoadingRequests(false);
       }
@@ -54,6 +63,7 @@ function MyProfile() {
 
   async function handleAcceptFriendRequest(requestId) {
     setProcessingRequestId(requestId);
+    setRequestActionError(null);
 
     try {
       await postAcceptFriendRequest(requestId);
@@ -61,7 +71,7 @@ function MyProfile() {
         prev.filter((request) => request.id !== requestId),
       );
     } catch (error) {
-      console.error(error);
+      setRequestActionError(error.message);
     } finally {
       setProcessingRequestId(null);
     }
@@ -69,6 +79,7 @@ function MyProfile() {
 
   async function handleRejectFriendRequest(requestId) {
     setProcessingRequestId(requestId);
+    setRequestActionError(null);
 
     try {
       await postRejectFriendRequest(requestId);
@@ -76,7 +87,7 @@ function MyProfile() {
         prev.filter((request) => request.id !== requestId),
       );
     } catch (error) {
-      console.error(error);
+      setRequestActionError(error.message);
     } finally {
       setProcessingRequestId(null);
     }
@@ -84,6 +95,7 @@ function MyProfile() {
 
   async function handleUpdateBio() {
     setUpdatingBio(true);
+    setBioError(null);
 
     try {
       const updatedUser = await updateMyBio(bio);
@@ -91,23 +103,24 @@ function MyProfile() {
       setUser(updatedUser);
       setBio("");
     } catch (error) {
-      console.log(error);
+      setBioError(error.message);
     } finally {
       setUpdatingBio(false);
     }
   }
 
   async function handleAvatarChange(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
     setUploadingAvatar(true);
+    setAvatarError(null);
 
     try {
-      const file = e.target.files[0];
-      if (!file) return;
-
       const updatedUser = await updateMyAvatar(file);
       setUser(updatedUser);
     } catch (error) {
-      console.error(error);
+      setAvatarError(error.message);
     } finally {
       setUploadingAvatar(false);
     }
@@ -115,6 +128,10 @@ function MyProfile() {
 
   if (loadingProfile) {
     return <div>Loading profile...</div>;
+  }
+
+  if (profileError) {
+    return <div>{profileError}</div>;
   }
 
   if (!user) {
@@ -129,6 +146,7 @@ function MyProfile() {
           "Uploading avatar..."
         ) : (
           <div>
+            {avatarError && <p>{avatarError}</p>}
             Avatar: <img src={user.avatarUrl} />
             <input
               type="file"
@@ -141,6 +159,7 @@ function MyProfile() {
         <div>
           {editingBio ? (
             <div>
+              {bioError && <p>{bioError}</p>}
               <label htmlFor="bio">Bio</label>
               <input
                 type="text"
@@ -168,8 +187,11 @@ function MyProfile() {
         </div>
         <div>
           <div>Friend requests:</div>
+          {requestActionError && <p>{requestActionError}</p>}
           {loadingRequests ? (
             <div>Loading requests...</div>
+          ) : requestsError ? (
+            <div>{requestsError}</div>
           ) : friendRequests.length === 0 ? (
             <div>No friend requests</div>
           ) : (
