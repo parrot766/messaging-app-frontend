@@ -25,7 +25,7 @@ function Login() {
     } catch (error) {
       const fieldErrors = {};
 
-      for (const err of error) {
+      for (const err of error.errors) {
         fieldErrors[err.path] = err.msg;
       }
 
@@ -49,6 +49,7 @@ function Login() {
               onChange={(e) => setName(e.target.value)}
               required
             />
+            {errors.name && <p>{errors.name}</p>}
           </div>
           <div>
             <label htmlFor="password">Password</label>
@@ -61,10 +62,10 @@ function Login() {
               required
             />
           </div>
+          {errors.password && <p>{errors.password}</p>}
           <button disabled={submitting}>
             {submitting ? "Loggin in..." : "Login"}
           </button>
-          {errors._form && <p>{errors._form}</p>}
         </form>
         <div>
           Not registered? <Link to="/signup">Sign up!</Link>
