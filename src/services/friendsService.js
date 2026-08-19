@@ -5,45 +5,27 @@ export async function getMyFriendRequests() {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.requests;
 }
 
 export async function postSendFriendRequest(friendName) {
-  const res = await apiFetch("/friend-requests", {
+  await apiFetch("/friend-requests", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ friendName }),
   });
-
-  const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
 }
 
 export async function postAcceptFriendRequest(requestId) {
-  const res = await apiFetch(`/friend-requests/${requestId}/accept`, {
+  await apiFetch(`/friend-requests/${requestId}/accept`, {
     method: "POST",
   });
-
-  if (!res.ok) {
-    throw await res.json();
-  }
 }
 
 export async function postRejectFriendRequest(requestId) {
-  const res = await apiFetch(`/friend-requests/${requestId}`, {
+  await apiFetch(`/friend-requests/${requestId}`, {
     method: "DELETE",
   });
-
-  if (!res.ok) {
-    throw await res.json();
-  }
 }
 
 export async function getMyFriends() {
@@ -51,26 +33,11 @@ export async function getMyFriends() {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.friends;
 }
 
 export async function deleteFriend(username) {
-  const res = await apiFetch(`/friends/${username}`, {
+  await apiFetch(`/friends/${username}`, {
     method: "DELETE",
   });
-
-  let data = null;
-  const contentType = res.headers.get("content-type") || "";
-
-  if (contentType.includes("application/json")) {
-    data = await res.json();
-  }
-
-  if (!res.ok) {
-    throw data;
-  }
 }
