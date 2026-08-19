@@ -5,10 +5,6 @@ export async function getMyChats() {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.chats;
 }
 
@@ -17,10 +13,6 @@ export async function getCurrentChat(chatUuid) {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.chat;
 }
 
@@ -28,10 +20,6 @@ export async function getChatMessages(chatUuid) {
   const res = await apiFetch(`/chat/${chatUuid}`);
 
   const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
 
   return data.chat.messages;
 }
@@ -45,10 +33,6 @@ export async function openChat(memberName) {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.chat;
 }
 
@@ -60,10 +44,6 @@ export async function sendMessage(chatUuid, content) {
   });
 
   const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
 
   return data.message;
 }
