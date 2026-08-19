@@ -23,7 +23,6 @@ function Signup() {
       navigate("/login");
     } catch (error) {
       if (error.errors) {
-        console.error(error);
         const fieldErrors = {};
 
         for (const err of error.errors) {
