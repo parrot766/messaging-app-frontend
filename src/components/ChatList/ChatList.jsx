@@ -8,16 +8,19 @@ import { useAuth } from "../../context/AuthContext";
 function ChatList() {
   const [chats, setChats] = useState([]);
   const [loadingChats, setLoadingChats] = useState(true);
+  const [chatError, setChatError] = useState(null);
   const { user, loading } = useAuth();
 
   useEffect(() => {
     async function getChats() {
+      setChatError(null);
+
       try {
         const chats = await getMyChats();
 
         setChats(chats);
       } catch (error) {
-        console.error(error);
+        setChatError(error.message);
       } finally {
         setLoadingChats(false);
       }
@@ -35,6 +38,8 @@ function ChatList() {
         <div className="chat-list">
           {loadingChats ? (
             <div>Loading chats...</div>
+          ) : chatError ? (
+            <div>{chatError}</div>
           ) : (
             chats.map((chat) => {
               const recipient = chat.members.find(
