@@ -5,10 +5,6 @@ export async function getMyProfile() {
 
   const data = await res.json();
 
-  if (!res.ok) {
-    throw data;
-  }
-
   return data.user;
 }
 
@@ -16,12 +12,6 @@ export async function getUserProfile(username) {
   const res = await apiFetch(`/user/${username}`);
 
   const data = await res.json();
-
-  if (!res.ok) {
-    const error = new Error(data.error);
-    error.status = res.status;
-    throw error;
-  }
 
   return data;
 }
@@ -34,10 +24,6 @@ export async function updateMyBio(bio) {
   });
 
   const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
 
   return data.user;
 }
@@ -52,10 +38,6 @@ export async function updateMyAvatar(avatar) {
   });
 
   const data = await res.json();
-
-  if (!res.ok) {
-    throw data;
-  }
 
   return data.user;
 }
