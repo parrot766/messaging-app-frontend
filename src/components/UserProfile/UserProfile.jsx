@@ -9,18 +9,19 @@ function UserProfile() {
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [sendingRequest, setSendingRequest] = useState(false);
   const [profileOwner, setProfileOwner] = useState({});
-  const [profileNotFound, setProfileNotFound] = useState(false);
+  const [profileError, setProfileError] = useState(null);
+  const [requestError, setRequestError] = useState(null);
   const { username } = useParams();
 
   useEffect(() => {
     async function getUserData(username) {
+      setProfileError(null);
+
       try {
         const data = await getUserProfile(username);
         setProfileOwner(data);
       } catch (error) {
-        if (error.status === 404) {
-          setProfileNotFound(true);
-        }
+        setProfileError(error.message);
         console.error(error);
       } finally {
         setLoadingProfile(false);
@@ -33,6 +34,7 @@ function UserProfile() {
   async function handleAddFriend() {
     try {
       setSendingRequest(true);
+      setRequestError(null);
       await postSendFriendRequest(username);
 
       setProfileOwner((prev) => ({
@@ -40,14 +42,14 @@ function UserProfile() {
         friendshipStatus: "REQUEST_SENT",
       }));
     } catch (error) {
-      console.error(error);
+      setRequestError(error.message);
     } finally {
       setSendingRequest(false);
     }
   }
 
-  if (profileNotFound) {
-    return <div>User not found</div>;
+  if (profileError) {
+    return <div>{profileError}</div>;
   }
 
   return loadingProfile ? (
@@ -78,6 +80,7 @@ function UserProfile() {
             {sendingRequest ? "Sending..." : "Add as friend"}
           </button>
         )}
+        <div>{requestError}</div>
       </div>
     </div>
   );
