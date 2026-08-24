@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getCurrentChat, sendMessage } from "../../services/ChatService";
 import { useParams } from "react-router";
 import Message from "../Message/Message";
@@ -14,6 +14,7 @@ function Chat() {
   const [sendError, setSendError] = useState(null);
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
+  const messageEndRef = useRef(null);
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
@@ -54,33 +55,45 @@ function Chat() {
     }
   }
 
+  useEffect(() => {
+    messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [chat?.messages]);
+
   if (loading) return <div>Loading...</div>;
 
   return (
     <div className={style.chat}>
       <div className={style.topBar}>
-        <div>{recipient ? recipient.profile.username : "Loading..."}</div>
+        {recipient ? (
+          <div className={style.chatRecipient}>
+            <img src={recipient.profile.avatarUrl} />
+            <div>{recipient.profile.username}</div>
+          </div>
+        ) : (
+          "Loading"
+        )}
         <div>options</div>
       </div>
       <div className={style.chatMessages}>
-        <div className={style.messagesWrapper}>
-          {loadingMessages ? (
-            <div>Loading messages...</div>
-          ) : chatError ? (
-            <div>{chatError}</div>
-          ) : (
-            chat?.messages.map((message) => (
+        {loadingMessages ? (
+          <div>Loading messages...</div>
+        ) : chatError ? (
+          <div>{chatError}</div>
+        ) : (
+          <div className={style.messagesWrapper}>
+            {chat?.messages.map((message) => (
               <Message
                 key={message.id}
                 content={message.content}
                 createdAt={message.createdAt}
                 isOwnMessage={message.senderId === user.id}
               />
-            ))
-          )}
-        </div>
+            ))}
+            <div ref={messageEndRef} />
+          </div>
+        )}
       </div>
-      <div className="message-input">
+      <div className={style.messageInput}>
         {sendError && <p>{sendError}</p>}
         <input
           type="text"
