@@ -56,7 +56,7 @@ function Chat() {
   }
 
   useEffect(() => {
-    messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messageEndRef.current?.scrollIntoView({ behavior: "instant" });
   }, [chat?.messages]);
 
   if (loading) return <div>Loading...</div>;
