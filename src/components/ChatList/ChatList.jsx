@@ -41,13 +41,13 @@ function ChatList() {
         ) : (
           chats.map((chat) => {
             const recipient = chat.members.find(
-              (member) => member.profile.userId !== user.id,
+              (member) => member.profile?.userId !== user.id,
             );
             return (
               <Link to={`${chat.uuid}`} key={chat.id}>
                 <ChatCard
-                  recipient={recipient.profile.username}
-                  avatarUrl={recipient.profile.avatarUrl}
+                  recipient={recipient?.profile.username}
+                  avatarUrl={recipient?.profile.avatarUrl}
                   latestMessage={chat.latestMessage}
                 />
               </Link>
