@@ -29,6 +29,28 @@ function ChatList() {
     getChats();
   }, []);
 
+  function updateChat(newMessage) {
+    setChats((currentChats) => {
+      const updatedChats = currentChats.map((chat) =>
+        chat.id === newMessage.chatId
+          ? {
+              ...chat,
+              latestMessage: newMessage,
+            }
+          : chat,
+      );
+
+      const updatedChat = updatedChats.find(
+        (chat) => chat.id === newMessage.chatId,
+      );
+
+      return [
+        updatedChat,
+        ...updatedChats.filter((chat) => chat.id !== newMessage.chatId),
+      ];
+    });
+  }
+
   if (loading) return <div>Loading...</div>;
 
   return (
@@ -55,7 +77,7 @@ function ChatList() {
           })
         )}
       </div>
-      <Outlet />
+      <Outlet context={{ updateChat }} />
     </div>
   );
 }

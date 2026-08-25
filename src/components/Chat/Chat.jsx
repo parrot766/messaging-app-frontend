@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { getCurrentChat, sendMessage } from "../../services/ChatService";
-import { useParams } from "react-router";
+import { useParams, useOutletContext } from "react-router";
 import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
@@ -15,6 +15,7 @@ function Chat() {
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
   const messageEndRef = useRef(null);
+  const { updateChat } = useOutletContext();
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
@@ -48,6 +49,7 @@ function Chat() {
       const message = await sendMessage(chatUuid, content);
       setChat((prev) => ({ ...prev, messages: [...prev.messages, message] }));
       setContent("");
+      updateChat(message);
     } catch (error) {
       setSendError(error.message);
     } finally {
