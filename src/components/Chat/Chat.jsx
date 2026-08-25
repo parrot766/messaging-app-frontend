@@ -64,13 +64,17 @@ function Chat() {
   return (
     <div className={style.chat}>
       <div className={style.topBar}>
-        {recipient ? (
+        {!chat ? (
+          "Loading"
+        ) : recipient ? (
           <div className={style.chatRecipient}>
             <img src={recipient.profile.avatarUrl} />
             <div>{recipient.profile.username}</div>
           </div>
         ) : (
-          "Loading"
+          <div className={style.chatRecipient}>
+            <div>Deleted user</div>
+          </div>
         )}
         <div>options</div>
       </div>
