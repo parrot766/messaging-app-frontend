@@ -1,5 +1,6 @@
 .chat {
   display: flex;
+  flex: 2;
   flex-direction: column;
   height: 100%;
 }
@@ -42,5 +43,5 @@
 
 .chatRecipient > img {
   border-radius: 50%;
-  width: 6%;
+  width: 4%;
 }
