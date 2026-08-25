@@ -1,9 +1,13 @@
-.chat-list {
+.chatWrapper {
   display: flex;
   justify-content: space-between;
   height: 100%;
 }
 
-.chat-list > div {
+.chatList {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
 }
