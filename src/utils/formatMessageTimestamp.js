@@ -7,9 +7,5 @@ export function formatMessageTimestamp(timestamp) {
     return format(date, "p");
   }
 
-  if (isYesterday(date)) {
-    return `Yesterday, ${format(date, "p")}`;
-  }
-
-  return format(date, "MMM d, p");
+  return format(date, "d/MM/yy, p");
 }
