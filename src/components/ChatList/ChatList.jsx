@@ -32,30 +32,28 @@ function ChatList() {
   if (loading) return <div>Loading...</div>;
 
   return (
-    <div className={style["chat-list"]}>
-      <div>
-        <h2>Chats</h2>
-        <div className="chat-list">
-          {loadingChats ? (
-            <div>Loading chats...</div>
-          ) : chatError ? (
-            <div>{chatError}</div>
-          ) : (
-            chats.map((chat) => {
-              const recipient = chat.members.find(
-                (member) => member.profile.userId !== user.id,
-              );
-              return (
-                <Link to={`${chat.uuid}`} key={chat.id}>
-                  <ChatCard
-                    recipient={recipient.profile.username}
-                    avatarUrl={recipient.profile.avatarUrl}
-                  />
-                </Link>
-              );
-            })
-          )}
-        </div>
+    <div className={style.chatWrapper}>
+      <div className={style.chatList}>
+        {loadingChats ? (
+          <div>Loading chats...</div>
+        ) : chatError ? (
+          <div>{chatError}</div>
+        ) : (
+          chats.map((chat) => {
+            const recipient = chat.members.find(
+              (member) => member.profile.userId !== user.id,
+            );
+            return (
+              <Link to={`${chat.uuid}`} key={chat.id}>
+                <ChatCard
+                  recipient={recipient.profile.username}
+                  avatarUrl={recipient.profile.avatarUrl}
+                  latestMessage={chat.latestMessage}
+                />
+              </Link>
+            );
+          })
+        )}
       </div>
       <Outlet />
     </div>

@@ -1,9 +1,23 @@
 .chatCard {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
 
 .avatar {
   border-radius: 50%;
   width: 8%;
+}
+
+.latestMessage {
+  display: flex;
+  justify-content: space-between;
+}
+
+.chatCard > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 15px;
 }
