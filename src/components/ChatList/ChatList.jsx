@@ -51,6 +51,14 @@ function ChatList() {
     });
   }
 
+  function clearUnreadCount(chatUuid) {
+    setChats((currentChats) =>
+      currentChats.map((chat) =>
+        chat.uuid === chatUuid ? { ...chat, unreadCount: 0 } : chat,
+      ),
+    );
+  }
+
   if (loading) return <div>Loading...</div>;
 
   return (
@@ -78,7 +86,7 @@ function ChatList() {
           })
         )}
       </div>
-      <Outlet context={{ updateChat }} />
+      <Outlet context={{ updateChat, clearUnreadCount }} />
     </div>
   );
 }

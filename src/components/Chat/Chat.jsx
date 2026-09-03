@@ -19,7 +19,7 @@ function Chat() {
   const [content, setContent] = useState("");
   const { chatUuid } = useParams();
   const messageEndRef = useRef(null);
-  const { updateChat } = useOutletContext();
+  const { updateChat, clearUnreadCount } = useOutletContext();
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
@@ -34,6 +34,7 @@ function Chat() {
         setChat(chat);
 
         await markChatAsRead(chatUuid);
+        clearUnreadCount(chatUuid);
       } catch (error) {
         setChatError(error.message);
       } finally {
