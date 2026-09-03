@@ -1,6 +1,8 @@
+import style from "./EmptyChat.module.css";
+
 function EmptyChat() {
   return (
-    <div>
+    <div className={style.emptyChat}>
       <h2>Nothing here</h2>
     </div>
   );
