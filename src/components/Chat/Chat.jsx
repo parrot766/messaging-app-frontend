@@ -1,5 +1,9 @@
 import { useEffect, useState, useRef } from "react";
-import { getCurrentChat, sendMessage } from "../../services/ChatService";
+import {
+  getCurrentChat,
+  markChatAsRead,
+  sendMessage,
+} from "../../services/ChatService";
 import { useParams, useOutletContext } from "react-router";
 import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
@@ -27,8 +31,9 @@ function Chat() {
 
       try {
         const chat = await getCurrentChat(chatUuid);
-
         setChat(chat);
+
+        await markChatAsRead(chatUuid);
       } catch (error) {
         setChatError(error.message);
       } finally {

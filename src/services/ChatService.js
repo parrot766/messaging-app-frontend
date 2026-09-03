@@ -47,3 +47,9 @@ export async function sendMessage(chatUuid, content) {
 
   return data.message;
 }
+
+export async function markChatAsRead(chatUuid) {
+  await apiFetch(`/chat/${chatUuid}/read`, {
+    method: "PATCH",
+  });
+}
