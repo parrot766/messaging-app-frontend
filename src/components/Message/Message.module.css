@@ -1,11 +1,19 @@
-.ownMessage {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-}
-
+.ownMessage,
 .friendMessage {
   display: flex;
   flex-direction: column;
+}
+
+.ownMessage {
+  align-self: flex-end;
+  align-items: end;
+  max-width: 70%;
+  overflow-wrap: anywhere;
+}
+
+.friendMessage {
+  align-self: flex-start;
   align-items: start;
+  max-width: 70%;
+  overflow-wrap: anywhere;
 }
