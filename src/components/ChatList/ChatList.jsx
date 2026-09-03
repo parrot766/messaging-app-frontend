@@ -71,6 +71,7 @@ function ChatList() {
                   recipient={recipient?.profile.username}
                   avatarUrl={recipient?.profile.avatarUrl}
                   latestMessage={chat.latestMessage}
+                  unreadCount={chat.unreadCount}
                 />
               </Link>
             );
