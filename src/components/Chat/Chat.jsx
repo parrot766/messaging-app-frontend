@@ -1,13 +1,10 @@
 import { useEffect, useState, useRef } from "react";
-import {
-  getCurrentChat,
-  markChatAsRead,
-  sendMessage,
-} from "../../services/ChatService";
+import { getCurrentChat, markChatAsRead } from "../../services/ChatService";
 import { useParams, useOutletContext } from "react-router";
 import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
+import { getSocket } from "../../services/socketService";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -45,22 +42,47 @@ function Chat() {
     getChat();
   }, [chatUuid]);
 
-  async function handleSendMessage() {
+  useEffect(() => {
+    const socket = getSocket();
+
+    if (!socket || !chat) return;
+
+    function handleNewMessage(message) {
+      if (message.chatId !== chat.id) return;
+
+      setChat((prev) => ({
+        ...prev,
+        messages: [...prev.messages, message],
+      }));
+
+      updateChat(message);
+    }
+
+    socket.on("new-message", handleNewMessage);
+
+    return () => {
+      socket.off("new-message", handleNewMessage);
+    };
+  }, [chat]);
+
+  function handleSendMessage() {
     if (!content.trim()) return;
 
     setSending(true);
     setSendError(null);
 
-    try {
-      const message = await sendMessage(chatUuid, content);
-      setChat((prev) => ({ ...prev, messages: [...prev.messages, message] }));
+    const socket = getSocket();
+
+    socket.emit("send-message", { chatUuid, content }, (response) => {
+      if (!response.success) {
+        setSendError(response.error);
+        setSending(false);
+        return;
+      }
+
       setContent("");
-      updateChat(message);
-    } catch (error) {
-      setSendError(error.message);
-    } finally {
       setSending(false);
-    }
+    });
   }
 
   useEffect(() => {
