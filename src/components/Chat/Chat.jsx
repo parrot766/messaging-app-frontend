@@ -19,10 +19,13 @@ function Chat() {
   const typingTimeoutRef = useRef(null);
   const isTypingRef = useRef(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [onlineUsers, setOnlineUsers] = useState([]);
   const { updateChat, clearUnreadCount } = useOutletContext();
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
+  const recipientIsOnline =
+    recipient && onlineUsers.includes(recipient.profile.userId);
 
   useEffect(() => {
     async function getChat() {
@@ -69,14 +72,37 @@ function Chat() {
       setIsTyping(false);
     }
 
+    function handleOnlineUsers(userIds) {
+      setOnlineUsers(userIds);
+    }
+
+    function handleUserOnline({ userId }) {
+      setOnlineUsers((prev) => {
+        if (prev.includes(userId)) return prev;
+
+        return [...prev, userId];
+      });
+    }
+
+    function handleUserOffline({ userId }) {
+      setOnlineUsers((prev) => prev.filter((id) => id !== userId));
+    }
+
     socket.on("new-message", handleNewMessage);
     socket.on("user-typing", handleUserTyping);
     socket.on("user-stop-typing", handleUserStopTyping);
+    socket.on("online-users", handleOnlineUsers);
+    socket.on("user-online", handleUserOnline);
+    socket.on("user-offline", handleUserOffline);
+    socket.emit("get-online-users");
 
     return () => {
       socket.off("new-message", handleNewMessage);
       socket.off("user-typing", handleUserTyping);
       socket.off("user-stop-typing", handleUserStopTyping);
+      socket.off("online-users", handleOnlineUsers);
+      socket.off("user-online", handleUserOnline);
+      socket.off("user-offline", handleUserOffline);
     };
   }, [chat]);
 
@@ -158,6 +184,7 @@ function Chat() {
           <div className={style.chatRecipient}>
             <img src={recipient.profile.avatarUrl} />
             <div>{recipient.profile.username}</div>
+            <div>{recipientIsOnline ? "Online" : "Offline"}</div>
           </div>
         ) : (
           <div className={style.chatRecipient}>
