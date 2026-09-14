@@ -88,12 +88,17 @@ function Chat() {
       setOnlineUsers((prev) => prev.filter((id) => id !== userId));
     }
 
+    function handleConnect() {
+      socket.emit("get-online-users");
+    }
+
     socket.on("new-message", handleNewMessage);
     socket.on("user-typing", handleUserTyping);
     socket.on("user-stop-typing", handleUserStopTyping);
     socket.on("online-users", handleOnlineUsers);
     socket.on("user-online", handleUserOnline);
     socket.on("user-offline", handleUserOffline);
+    socket.on("connect", handleConnect);
     socket.emit("get-online-users");
 
     return () => {
@@ -103,6 +108,7 @@ function Chat() {
       socket.off("online-users", handleOnlineUsers);
       socket.off("user-online", handleUserOnline);
       socket.off("user-offline", handleUserOffline);
+      socket.off("connect", handleConnect);
     };
   }, [chat]);
 
