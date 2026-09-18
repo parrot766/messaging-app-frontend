@@ -34,9 +34,17 @@ function Chat() {
 
       try {
         const chat = await getCurrentChat(chatUuid);
+
         setChat(chat);
 
-        await markChatAsRead(chatUuid);
+        const socket = getSocket();
+
+        socket.emit("mark-read", { chatUuid }, (response) => {
+          if (!response.success) {
+            console.error(response.error);
+          }
+        });
+
         clearUnreadCount(chatUuid);
       } catch (error) {
         setChatError(error.message);
