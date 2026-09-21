@@ -241,6 +241,11 @@ function Chat() {
                 content={message.content}
                 createdAt={message.createdAt}
                 isOwnMessage={message.senderId === user.id}
+                isRead={
+                  message.senderId === user.id &&
+                  recipientLastReadAt &&
+                  new Date(message.createdAt) <= new Date(recipientLastReadAt)
+                }
               />
             ))}
 
