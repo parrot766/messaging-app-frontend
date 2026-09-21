@@ -21,6 +21,7 @@ function Chat() {
   const [isTyping, setIsTyping] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState([]);
   const { updateChat, clearUnreadCount } = useOutletContext();
+  const [recipientLastReadAt, setRecipientLastReadAt] = useState(null);
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
@@ -35,6 +36,7 @@ function Chat() {
       try {
         const chat = await getCurrentChat(chatUuid);
 
+        setRecipientLastReadAt(recipient?.lastReadAt ?? null);
         setChat(chat);
 
         const socket = getSocket();
@@ -70,6 +72,14 @@ function Chat() {
       }));
 
       updateChat(message);
+
+      const socket = getSocket();
+
+      socket.emit("mark-read", { chatUuid }, (response) => {
+        if (!response.success) {
+          console.error(response.error);
+        }
+      });
     }
 
     function handleUserTyping() {
@@ -107,6 +117,7 @@ function Chat() {
     socket.on("user-online", handleUserOnline);
     socket.on("user-offline", handleUserOffline);
     socket.on("connect", handleConnect);
+    socket.on("message-read", handleMessageRead);
     socket.emit("get-online-users");
 
     return () => {
@@ -116,6 +127,7 @@ function Chat() {
       socket.off("online-users", handleOnlineUsers);
       socket.off("user-online", handleUserOnline);
       socket.off("user-offline", handleUserOffline);
+      socket.off("messsage-read", handleMessageRead);
       socket.off("connect", handleConnect);
     };
   }, [chat]);
@@ -179,6 +191,15 @@ function Chat() {
 
       isTypingRef.current = false;
     }, 1000);
+  }
+
+  function handleMessageRead({ userId, lastReadAt }) {
+    if (userId === user.id) return;
+
+    setRecipientLastReadAt(lastReadAt);
+
+    console.log("Message read by:", userId);
+    console.log("Read at:", lastReadAt);
   }
 
   useEffect(() => {
