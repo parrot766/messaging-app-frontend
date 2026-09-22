@@ -73,6 +73,8 @@ function Chat() {
 
       updateChat(message);
 
+      if (message.senderId === user.id) return;
+
       const socket = getSocket();
 
       socket.emit("mark-read", { chatUuid }, (response) => {
