@@ -129,7 +129,7 @@ function Chat() {
       socket.off("online-users", handleOnlineUsers);
       socket.off("user-online", handleUserOnline);
       socket.off("user-offline", handleUserOffline);
-      socket.off("messsage-read", handleMessageRead);
+      socket.off("message-read", handleMessageRead);
       socket.off("connect", handleConnect);
     };
   }, [chat]);
