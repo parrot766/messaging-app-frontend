@@ -7,6 +7,7 @@ import style from "./Chat.module.css";
 import { getSocket } from "../../services/socketService";
 import { useChatSocket } from "../../hooks/useChatSocket";
 import { useTyping } from "../../hooks/useTyping";
+import ChatHeader from "../ChatHeader/ChatHeader";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -89,22 +90,11 @@ function Chat() {
 
   return (
     <div className={style.chat}>
-      <div className={style.topBar}>
-        {!chat ? (
-          "Loading"
-        ) : recipient ? (
-          <div className={style.chatRecipient}>
-            <img src={recipient.profile.avatarUrl} />
-            <div>{recipient.profile.username}</div>
-            <div>{recipientIsOnline ? "Online" : "Offline"}</div>
-          </div>
-        ) : (
-          <div className={style.chatRecipient}>
-            <div>Deleted user</div>
-          </div>
-        )}
-        <div>options</div>
-      </div>
+      <ChatHeader
+        chat={chat}
+        recipient={recipient}
+        recipientIsOnline={recipientIsOnline}
+      />
       <div className={style.chatMessages}>
         {loadingMessages ? (
           <div>Loading messages...</div>

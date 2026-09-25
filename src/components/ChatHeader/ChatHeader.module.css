@@ -1,0 +1,17 @@
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatRecipient {
+  display: flex;
+  flex: 1;
+  gap: 15px;
+  align-items: center;
+}
+
+.chatRecipient > img {
+  border-radius: 50%;
+  width: 4%;
+}
