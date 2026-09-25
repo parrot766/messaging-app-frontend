@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
 import { getSocket } from "../../services/socketService";
 import { useChatSocket } from "../../hooks/useChatSocket";
+import { useTyping } from "../../hooks/useTyping";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -14,12 +15,10 @@ function Chat() {
   const [chat, setChat] = useState(null);
   const [chatError, setChatError] = useState(null);
   const [sendError, setSendError] = useState(null);
-  const [content, setContent] = useState("");
   const { chatUuid } = useParams();
   const messageEndRef = useRef(null);
-  const typingTimeoutRef = useRef(null);
-  const isTypingRef = useRef(false);
   const { updateChat, clearUnreadCount } = useOutletContext();
+  const { content, setContent, handleTyping } = useTyping(chat);
   const { isTyping, onlineUsers, recipientLastReadAt } = useChatSocket({
     chat,
     chatUuid,
@@ -85,49 +84,6 @@ function Chat() {
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "instant" });
   }, [chat?.messages, isTyping]);
-
-  function handleTyping(e) {
-    const value = e.target.value;
-
-    setContent(value);
-
-    const socket = getSocket();
-
-    if (!socket || !chat) return;
-
-    if (!isTypingRef.current && value.trim()) {
-      socket.emit("typing", {
-        chatId: chat.id,
-      });
-
-      isTypingRef.current = true;
-    }
-
-    clearTimeout(typingTimeoutRef.current);
-
-    if (!value.trim()) {
-      socket.emit("stop-typing", {
-        chatId: chat.id,
-      });
-
-      isTypingRef.current = false;
-      return;
-    }
-
-    typingTimeoutRef.current = setTimeout(() => {
-      socket.emit("stop-typing", {
-        chatId: chat.id,
-      });
-
-      isTypingRef.current = false;
-    }, 1000);
-  }
-
-  useEffect(() => {
-    return () => {
-      clearTimeout(typingTimeoutRef.current);
-    };
-  }, []);
 
   if (loading) return <div>Loading...</div>;
 
