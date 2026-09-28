@@ -1,13 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { getCurrentChat } from "../../services/ChatService";
 import { useParams, useOutletContext } from "react-router";
-import Message from "../Message/Message";
 import { useAuth } from "../../context/AuthContext";
 import style from "./Chat.module.css";
 import { getSocket } from "../../services/socketService";
 import { useChatSocket } from "../../hooks/useChatSocket";
 import { useTyping } from "../../hooks/useTyping";
 import ChatHeader from "../ChatHeader/ChatHeader";
+import MessageList from "../MessageList/MessageList";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -95,33 +95,15 @@ function Chat() {
         recipient={recipient}
         recipientIsOnline={recipientIsOnline}
       />
-      <div className={style.chatMessages}>
-        {loadingMessages ? (
-          <div>Loading messages...</div>
-        ) : chatError ? (
-          <div>{chatError}</div>
-        ) : (
-          <div className={style.messagesWrapper}>
-            {chat?.messages.map((message) => (
-              <Message
-                key={message.id}
-                content={message.content}
-                createdAt={message.createdAt}
-                isOwnMessage={message.senderId === user.id}
-                isRead={
-                  message.senderId === user.id &&
-                  recipientLastReadAt &&
-                  new Date(message.createdAt) <= new Date(recipientLastReadAt)
-                }
-              />
-            ))}
-
-            {isTyping && <div>...</div>}
-
-            <div ref={messageEndRef} />
-          </div>
-        )}
-      </div>
+      <MessageList
+        chat={chat}
+        chatError={chatError}
+        loadingMessages={loadingMessages}
+        isTyping={isTyping}
+        messageEndRef={messageEndRef}
+        recipientLastReadAt={recipientLastReadAt}
+        userId={user.id}
+      />
       <div className={style.messageInput}>
         {sendError && <p>{sendError}</p>}
         <input
