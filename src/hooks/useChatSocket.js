@@ -6,6 +6,8 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
   const [onlineUsers, setOnlineUsers] = useState([]);
   const [recipientLastReadAt, setRecipientLastReadAt] = useState(null);
 
+  const chatId = chat?.id;
+
   useEffect(() => {
     if (!chat) return;
 
@@ -19,10 +21,10 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
   useEffect(() => {
     const socket = getSocket();
 
-    if (!socket || !chat) return;
+    if (!socket || !chatId) return;
 
     function handleNewMessage(message) {
-      if (message.chatId !== chat.id) return;
+      if (message.chatId !== chatId) return;
 
       setChat((prev) => ({
         ...prev,
@@ -32,8 +34,6 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       updateChat(message);
 
       if (message.senderId === userId) return;
-
-      const socket = getSocket();
 
       socket.emit("mark-read", { chatUuid }, (response) => {
         if (!response.success) {
@@ -97,7 +97,7 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       socket.off("message-read", handleMessageRead);
       socket.off("connect", handleConnect);
     };
-  }, [chat, chatUuid, userId, setChat, updateChat]);
+  }, [chatId, chatUuid, userId, setChat, updateChat]);
 
   return {
     isTyping,
