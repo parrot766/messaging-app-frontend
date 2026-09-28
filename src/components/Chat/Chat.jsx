@@ -1,15 +1,14 @@
 import { useEffect, useState, useRef } from "react";
-import { getCurrentChat } from "../../services/ChatService";
 import { useParams, useOutletContext } from "react-router";
+import { getCurrentChat } from "../../services/ChatService";
 import { useAuth } from "../../context/AuthContext";
-import style from "./Chat.module.css";
-import { getSocket } from "../../services/socketService";
 import { useChatSocket } from "../../hooks/useChatSocket";
 import { useTyping } from "../../hooks/useTyping";
+import { useSendMessage } from "../../hooks/useSendMessage";
 import ChatHeader from "../ChatHeader/ChatHeader";
 import MessageList from "../MessageList/MessageList";
 import MessageInput from "../MessageInput/MessageInput";
-import { useSendMessage } from "../../hooks/useSendMessage";
+import style from "./Chat.module.css";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -25,13 +24,14 @@ function Chat() {
     content,
     clearContent,
   );
-  const { isTyping, onlineUsers, recipientLastReadAt } = useChatSocket({
-    chat,
-    chatUuid,
-    userId: user.id,
-    setChat,
-    updateChat,
-  });
+  const { isTyping, onlineUsers, recipientLastReadAt, markAsRead } =
+    useChatSocket({
+      chat,
+      chatUuid,
+      userId: user.id,
+      setChat,
+      updateChat,
+    });
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
@@ -48,14 +48,7 @@ function Chat() {
 
         setChat(chat);
 
-        const socket = getSocket();
-
-        socket.emit("mark-read", { chatUuid }, (response) => {
-          if (!response.success) {
-            console.error(response.error);
-          }
-        });
-
+        markAsRead();
         clearUnreadCount(chatUuid);
       } catch (error) {
         setChatError(error.message);

@@ -99,9 +99,22 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
     };
   }, [chatId, chatUuid, userId, setChat, updateChat]);
 
+  function markAsRead() {
+    const socket = getSocket();
+
+    if (!socket || !chatUuid) return;
+
+    socket.emit("mark-read", { chatUuid }, (response) => {
+      if (!response.success) {
+        console.error(response.error);
+      }
+    });
+  }
+
   return {
     isTyping,
     onlineUsers,
     recipientLastReadAt,
+    markAsRead,
   };
 }
