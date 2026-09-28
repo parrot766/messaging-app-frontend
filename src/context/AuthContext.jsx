@@ -21,6 +21,7 @@ export function AuthProvider({ children }) {
       try {
         const user = await getMe();
         setUser(user);
+        connectSocket(token);
       } catch (error) {
         if (error.message === "UNAUTHORIZED") {
           logout();
