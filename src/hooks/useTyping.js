@@ -50,9 +50,13 @@ export function useTyping(chat) {
     };
   }, []);
 
+  function clearContent() {
+    setContent("");
+  }
+
   return {
     content,
-    setContent,
+    clearContent,
     handleTyping,
   };
 }

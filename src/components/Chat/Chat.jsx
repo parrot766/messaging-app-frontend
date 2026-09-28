@@ -9,18 +9,22 @@ import { useTyping } from "../../hooks/useTyping";
 import ChatHeader from "../ChatHeader/ChatHeader";
 import MessageList from "../MessageList/MessageList";
 import MessageInput from "../MessageInput/MessageInput";
+import { useSendMessage } from "../../hooks/useSendMessage";
 
 function Chat() {
   const { user, loading } = useAuth();
-  const [sending, setSending] = useState(false);
   const [loadingMessages, setLoadingMessages] = useState(true);
   const [chat, setChat] = useState(null);
   const [chatError, setChatError] = useState(null);
-  const [sendError, setSendError] = useState(null);
   const { chatUuid } = useParams();
   const messageEndRef = useRef(null);
   const { updateChat, clearUnreadCount } = useOutletContext();
-  const { content, setContent, handleTyping } = useTyping(chat);
+  const { content, clearContent, handleTyping } = useTyping(chat);
+  const { sending, sendError, handleSendMessage } = useSendMessage(
+    chatUuid,
+    content,
+    clearContent,
+  );
   const { isTyping, onlineUsers, recipientLastReadAt } = useChatSocket({
     chat,
     chatUuid,
@@ -62,26 +66,6 @@ function Chat() {
 
     getChat();
   }, [chatUuid]);
-
-  function handleSendMessage() {
-    if (!content.trim()) return;
-
-    setSending(true);
-    setSendError(null);
-
-    const socket = getSocket();
-
-    socket.emit("send-message", { chatUuid, content }, (response) => {
-      if (!response.success) {
-        setSendError(response.error);
-        setSending(false);
-        return;
-      }
-
-      setContent("");
-      setSending(false);
-    });
-  }
 
   useEffect(() => {
     messageEndRef.current?.scrollIntoView({ behavior: "instant" });
