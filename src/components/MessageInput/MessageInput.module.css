@@ -1,0 +1,8 @@
+.messageInput {
+  display: flex;
+}
+
+.messageInput > input {
+  display: flex;
+  flex: 1;
+}

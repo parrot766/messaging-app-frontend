@@ -8,6 +8,7 @@ import { useChatSocket } from "../../hooks/useChatSocket";
 import { useTyping } from "../../hooks/useTyping";
 import ChatHeader from "../ChatHeader/ChatHeader";
 import MessageList from "../MessageList/MessageList";
+import MessageInput from "../MessageInput/MessageInput";
 
 function Chat() {
   const { user, loading } = useAuth();
@@ -104,27 +105,13 @@ function Chat() {
         recipientLastReadAt={recipientLastReadAt}
         userId={user.id}
       />
-      <div className={style.messageInput}>
-        {sendError && <p>{sendError}</p>}
-        <input
-          type="text"
-          name="content"
-          id="content"
-          value={content}
-          onChange={handleTyping}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              handleSendMessage();
-            }
-          }}
-        />
-        <button
-          onClick={handleSendMessage}
-          disabled={sending || !content.trim()}
-        >
-          {sending ? "Sending..." : "Send"}
-        </button>
-      </div>
+      <MessageInput
+        content={content}
+        handleSendMessage={handleSendMessage}
+        handleTyping={handleTyping}
+        sendError={sendError}
+        sending={sending}
+      />
     </div>
   );
 }
