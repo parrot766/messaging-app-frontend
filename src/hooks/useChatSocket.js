@@ -42,11 +42,15 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       });
     }
 
-    function handleUserTyping() {
+    function handleUserTyping({ chatId: typingChatId }) {
+      if (typingChatId !== chatId) return;
+
       setIsTyping(true);
     }
 
-    function handleUserStopTyping() {
+    function handleUserStopTyping({ chatId: typingChatId }) {
+      if (typingChatId !== chatId) return;
+
       setIsTyping(false);
     }
 
