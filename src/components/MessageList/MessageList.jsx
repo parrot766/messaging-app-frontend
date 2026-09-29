@@ -1,3 +1,4 @@
+import { getSocket } from "../../services/socketService";
 import Message from "../Message/Message";
 import style from "./MessageList.module.css";
 
@@ -10,6 +11,16 @@ function MessageList({
   isTyping,
   messageEndRef,
 }) {
+  function handleDeleteMessage(messageId) {
+    const socket = getSocket();
+
+    socket.emit("delete-message", { messageId }, (response) => {
+      if (!response.success) {
+        console.error(response.error);
+      }
+    });
+  }
+
   if (loadingMessages) {
     return <div className={style.chatMessages}>Loading messages...</div>;
   }
@@ -24,6 +35,7 @@ function MessageList({
         {chat?.messages.map((message) => (
           <Message
             key={message.id}
+            messageId={message.id}
             content={message.content}
             createdAt={message.createdAt}
             isOwnMessage={message.senderId === userId}
@@ -32,6 +44,7 @@ function MessageList({
               recipientLastReadAt &&
               new Date(message.createdAt) <= new Date(recipientLastReadAt)
             }
+            onDelete={handleDeleteMessage}
           />
         ))}
 

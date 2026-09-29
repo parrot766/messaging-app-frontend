@@ -80,6 +80,13 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       setRecipientLastReadAt(lastReadAt);
     }
 
+    function handleDeleteMessage({ messageId }) {
+      setChat((prev) => ({
+        ...prev,
+        messages: prev.messages.filter((message) => message.id !== messageId),
+      }));
+    }
+
     socket.on("new-message", handleNewMessage);
     socket.on("user-typing", handleUserTyping);
     socket.on("user-stop-typing", handleUserStopTyping);
@@ -88,6 +95,7 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
     socket.on("user-offline", handleUserOffline);
     socket.on("connect", handleConnect);
     socket.on("message-read", handleMessageRead);
+    socket.on("message-deleted", handleDeleteMessage);
 
     socket.emit("get-online-users");
 
@@ -99,6 +107,7 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       socket.off("user-online", handleUserOnline);
       socket.off("user-offline", handleUserOffline);
       socket.off("message-read", handleMessageRead);
+      socket.off("message-deleted", handleDeleteMessage);
       socket.off("connect", handleConnect);
     };
   }, [chatId, chatUuid, userId, setChat, updateChat]);
