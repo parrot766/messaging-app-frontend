@@ -5,6 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useChatSocket } from "../../hooks/useChatSocket";
 import { useTyping } from "../../hooks/useTyping";
 import { useSendMessage } from "../../hooks/useSendMessage";
+import { useSocket } from "../../context/SocketContext";
 import ChatHeader from "../ChatHeader/ChatHeader";
 import MessageList from "../MessageList/MessageList";
 import MessageInput from "../MessageInput/MessageInput";
@@ -24,14 +25,14 @@ function Chat() {
     content,
     clearContent,
   );
-  const { isTyping, onlineUsers, recipientLastReadAt, markAsRead } =
-    useChatSocket({
-      chat,
-      chatUuid,
-      userId: user.id,
-      setChat,
-      updateChat,
-    });
+  const { isTyping, recipientLastReadAt, markAsRead } = useChatSocket({
+    chat,
+    chatUuid,
+    userId: user.id,
+    setChat,
+    updateChat,
+  });
+  const { onlineUsers } = useSocket();
   const recipient = chat?.members.find(
     (member) => member.profile.userId !== user.id,
   );
