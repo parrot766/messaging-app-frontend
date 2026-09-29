@@ -1,7 +1,13 @@
 import style from "./ChatCard.module.css";
 import { formatMessageTimestamp } from "../../utils/formatMessageTimestamp";
 
-function ChatCard({ recipient, avatarUrl, latestMessage, unreadCount }) {
+function ChatCard({
+  recipient,
+  avatarUrl,
+  latestMessage,
+  unreadCount,
+  isOnline,
+}) {
   const recipientName = recipient ?? "Deleted user";
   const recipientAvatarUrl = avatarUrl ?? null;
 
@@ -10,7 +16,9 @@ function ChatCard({ recipient, avatarUrl, latestMessage, unreadCount }) {
       <img src={recipientAvatarUrl} className={style.avatar} />
       <div>
         <div>
-          <div>{recipientName}</div>
+          <div>
+            {recipientName} {isOnline && " - online"}
+          </div>
           {latestMessage && (
             <div> {formatMessageTimestamp(latestMessage.createdAt)}</div>
           )}

@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import ChatCard from "../ChatCard.jsx/ChatCard";
 import style from "./ChatList.module.css";
 import { useAuth } from "../../context/AuthContext";
+import { useSocket } from "../../context/SocketContext";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
   const [loadingChats, setLoadingChats] = useState(true);
   const [chatError, setChatError] = useState(null);
   const { user, loading } = useAuth();
+  const { onlineUsers } = useSocket();
 
   useEffect(() => {
     async function getChats() {
@@ -80,6 +82,7 @@ function ChatList() {
                   avatarUrl={recipient?.profile.avatarUrl}
                   latestMessage={chat.latestMessage}
                   unreadCount={chat.unreadCount}
+                  isOnline={onlineUsers.includes(recipient?.profile.userId)}
                 />
               </Link>
             );
