@@ -40,10 +40,6 @@ export function SocketProvider({ children }) {
     socket.on("user-offline", handleUserOffline);
     socket.on("connect", handleConnect);
 
-    function handleConnect() {
-      socket.emit("get-online-users");
-    }
-
     return () => {
       socket.off("online-users", handleOnlineUsers);
       socket.off("user-online", handleUserOnline);
