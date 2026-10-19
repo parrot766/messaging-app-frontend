@@ -5,6 +5,7 @@ import ChatCard from "../ChatCard.jsx/ChatCard";
 import style from "./ChatList.module.css";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";
+import { getSocket } from "../../services/socketService";
 
 function ChatList() {
   const [chats, setChats] = useState([]);
@@ -60,6 +61,34 @@ function ChatList() {
       ),
     );
   }
+
+  function incrementUnreadCount(chatId) {
+    setChats((currentChats) =>
+      currentChats.map((chat) =>
+        chat.id === chatId
+          ? { ...chat, unreadCount: chat.unreadCount + 1 }
+          : chat,
+      ),
+    );
+  }
+
+  useEffect(() => {
+    const socket = getSocket();
+
+    if (!socket) return;
+
+    function handleNewMessage(message) {
+      if (message.senderId === user.id) return;
+
+      incrementUnreadCount(message.chatId);
+    }
+
+    socket.on("new-message", handleNewMessage);
+
+    return () => {
+      socket.off("new-message", handleNewMessage);
+    };
+  }, [user]);
 
   if (loading) return <div>Loading...</div>;
 
