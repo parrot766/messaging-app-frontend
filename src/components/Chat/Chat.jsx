@@ -31,6 +31,7 @@ function Chat() {
     userId: user.id,
     setChat,
     updateChat,
+    clearUnreadCount,
   });
   const { onlineUsers } = useSocket();
   const recipient = chat?.members.find(

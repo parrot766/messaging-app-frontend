@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
 import { getSocket } from "../services/socketService";
 
-export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
+export function useChatSocket({
+  chat,
+  chatUuid,
+  userId,
+  setChat,
+  updateChat,
+  clearUnreadCount,
+}) {
   const [isTyping, setIsTyping] = useState(false);
   const [recipientLastReadAt, setRecipientLastReadAt] = useState(null);
 
@@ -37,7 +44,10 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       socket.emit("mark-read", { chatUuid }, (response) => {
         if (!response.success) {
           console.error(response.error);
+          return;
         }
+
+        clearUnreadCount(chatUuid);
       });
     }
 
@@ -79,7 +89,7 @@ export function useChatSocket({ chat, chatUuid, userId, setChat, updateChat }) {
       socket.off("message-read", handleMessageRead);
       socket.off("message-deleted", handleDeleteMessage);
     };
-  }, [chatId, chatUuid, userId, setChat, updateChat]);
+  }, [chatId, chatUuid, userId, setChat, updateChat, clearUnreadCount]);
 
   function markAsRead() {
     const socket = getSocket();
