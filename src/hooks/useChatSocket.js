@@ -6,7 +6,6 @@ export function useChatSocket({
   chatUuid,
   userId,
   setChat,
-  updateChat,
   clearUnreadCount,
 }) {
   const [isTyping, setIsTyping] = useState(false);
@@ -36,8 +35,6 @@ export function useChatSocket({
         ...prev,
         messages: [...prev.messages, message],
       }));
-
-      updateChat(message);
 
       if (message.senderId === userId) return;
 
@@ -89,7 +86,7 @@ export function useChatSocket({
       socket.off("message-read", handleMessageRead);
       socket.off("message-deleted", handleDeleteMessage);
     };
-  }, [chatId, chatUuid, userId, setChat, updateChat, clearUnreadCount]);
+  }, [chatId, chatUuid, userId, setChat, clearUnreadCount]);
 
   function markAsRead() {
     const socket = getSocket();

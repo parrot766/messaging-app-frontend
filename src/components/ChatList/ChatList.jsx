@@ -78,6 +78,8 @@ function ChatList() {
     if (!socket) return;
 
     function handleNewMessage(message) {
+      updateChat(message);
+
       if (message.senderId === user.id) return;
 
       incrementUnreadCount(message.chatId);
