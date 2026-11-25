@@ -1,13 +1,40 @@
 .chatWrapper {
   display: flex;
-  justify-content: space-between;
   height: 100%;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+
+  background: var(--color-bg);
 }
 
 .chatList {
   display: flex;
-  flex: 1;
+  flex: 0 0 320px;
   flex-direction: column;
-  gap: 15px;
+  gap: 6px;
+
+  min-height: 0;
   overflow-y: auto;
+
+  padding: 16px 12px;
+
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+}
+
+.chatLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.chatLink[aria-current="page"] .chatCard {
+  background: var(--color-surface);
+}
+
+.chatLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

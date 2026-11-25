@@ -107,7 +107,11 @@ function ChatList() {
               (member) => member.profile?.userId !== user.id,
             );
             return (
-              <Link to={`${chat.uuid}`} key={chat.id}>
+              <Link
+                to={`${chat.uuid}`}
+                key={chat.id}
+                className={style.chatLink}
+              >
                 <ChatCard
                   recipient={recipient?.profile.username}
                   avatarUrl={recipient?.profile.avatarUrl}
