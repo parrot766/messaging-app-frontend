@@ -9,26 +9,41 @@ function ChatCard({
   isOnline,
 }) {
   const recipientName = recipient ?? "Deleted user";
-  const recipientAvatarUrl = avatarUrl ?? null;
 
   return (
     <div className={style.chatCard}>
-      <img src={recipientAvatarUrl} className={style.avatar} />
-      <div>
-        <div>
-          <div>
-            {recipientName} {isOnline && " - online"}
-          </div>
+      {avatarUrl ? (
+        <img src={avatarUrl} className={style.avatar} />
+      ) : (
+        <div className={style.avatarFallback}>
+          {recipientName.charAt(0).toUpperCase()}
+        </div>
+      )}
+
+      <div className={style.content}>
+        <div className={style.topRow}>
+          <span className={style.recipient}>{recipientName}</span>
+
+          <span className={`${style.status} ${isOnline ? style.online : ""}`}>
+            {isOnline ? "Online" : "Offline"}
+          </span>
+
           {latestMessage && (
-            <div> {formatMessageTimestamp(latestMessage.createdAt)}</div>
+            <time className={style.timestamp}>
+              {formatMessageTimestamp(latestMessage.createdAt)}
+            </time>
           )}
         </div>
-        {latestMessage && (
-          <div className={style.latestMessageWrapper}>
-            <div className={style.latestMessage}>{latestMessage.content}</div>
-            {unreadCount > 0 && <div>{unreadCount}</div>}
-          </div>
-        )}
+
+        <div className={style.bottomRow}>
+          <span className={style.latestMessage}>
+            {latestMessage?.content ?? "No messages yet"}
+          </span>
+
+          {unreadCount > 0 && (
+            <span className={style.unreadBadge}>{unreadCount}</span>
+          )}
+        </div>
       </div>
     </div>
   );
