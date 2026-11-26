@@ -14,6 +14,8 @@ function MessageInput({
         type="text"
         name="content"
         id="content"
+        aria-label="Write a message"
+        placeholder="Write a message"
         value={content}
         onChange={handleTyping}
         onKeyDown={(e) => {
