@@ -1,19 +1,89 @@
-.ownMessage,
-.friendMessage {
+.message {
   display: flex;
   flex-direction: column;
+  gap: 5px;
+
+  width: fit-content;
+  max-width: 55%;
+
+  overflow-wrap: anywhere;
 }
 
 .ownMessage {
   align-self: flex-end;
-  align-items: end;
-  max-width: 70%;
-  overflow-wrap: anywhere;
+  align-items: flex-end;
 }
 
 .friendMessage {
   align-self: flex-start;
-  align-items: start;
-  max-width: 70%;
-  overflow-wrap: anywhere;
+  align-items: flex-start;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+}
+
+.ownMessage .bubble {
+  background: #454b87;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.friendMessage .bubble {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-bottom-left-radius: 4px;
+}
+
+.metadata {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.messageStatus {
+  color: var(--color-text-secondary);
+}
+
+.deleteButton {
+  padding: 2px 5px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--color-text-muted);
+
+  font: inherit;
+  cursor: pointer;
+
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.message:hover .deleteButton,
+.deleteButton:focus-visible {
+  opacity: 1;
+}
+
+.deleteButton:hover {
+  color: var(--color-error);
+  background: var(--color-surface-hover);
+}
+
+.deleteButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

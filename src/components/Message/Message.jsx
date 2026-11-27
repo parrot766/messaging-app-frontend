@@ -10,14 +10,32 @@ function Message({
   onDelete,
 }) {
   return (
-    <div className={isOwnMessage ? style.ownMessage : style.friendMessage}>
-      <div>{content}</div>
-      <div>{formatMessageTimestamp(createdAt)}</div>
+    <div
+      className={`${style.message} ${isOwnMessage ? style.ownMessage : style.friendMessage}`}
+    >
+      <div className={style.bubble}>{content}</div>
 
-      {isOwnMessage && <div>{isRead ? "Read" : "Sent"}</div>}
-      {isOwnMessage && (
-        <button onClick={() => onDelete(messageId)}>delete</button>
-      )}
+      <div className={style.metadata}>
+        <time dateTime={new Date(createdAt).toISOString()}>
+          {formatMessageTimestamp(createdAt)}
+        </time>
+        {isOwnMessage && (
+          <span className={style.messageStatus}>
+            {isRead ? "Read" : "Sent"}
+          </span>
+        )}
+        {isOwnMessage && (
+          <button
+            type="button"
+            className={style.deleteButton}
+            onClick={() => onDelete(messageId)}
+            aria-label="Delete message"
+            title="Delete message"
+          >
+            Delete
+          </button>
+        )}
+      </div>
     </div>
   );
 }
