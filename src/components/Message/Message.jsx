@@ -7,23 +7,21 @@ function Message({
   createdAt,
   isOwnMessage,
   isRead,
+  isFirstInGroup,
+  isLastInGroup,
   onDelete,
 }) {
   return (
     <div
-      className={`${style.message} ${isOwnMessage ? style.ownMessage : style.friendMessage}`}
+      className={[
+        style.message,
+        isOwnMessage ? style.ownMessage : style.friendMessage,
+        isFirstInGroup ? style.firstInGroup : "",
+        isLastInGroup ? style.lastInGroup : "",
+      ].join(" ")}
     >
-      <div className={style.bubble}>{content}</div>
-
-      <div className={style.metadata}>
-        <time dateTime={new Date(createdAt).toISOString()}>
-          {formatMessageTimestamp(createdAt)}
-        </time>
-        {isOwnMessage && (
-          <span className={style.messageStatus}>
-            {isRead ? "Read" : "Sent"}
-          </span>
-        )}
+      <div className={style.bubbleWrapper}>
+        <div className={style.bubble}>{content}</div>
         {isOwnMessage && (
           <button
             type="button"
@@ -36,6 +34,19 @@ function Message({
           </button>
         )}
       </div>
+
+      {isLastInGroup && (
+        <div className={style.metadata}>
+          <time dateTime={new Date(createdAt).toISOString()}>
+            {formatMessageTimestamp(createdAt)}
+          </time>
+          {isOwnMessage && (
+            <span className={style.messageStatus}>
+              {isRead ? "Read" : "Sent"}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
