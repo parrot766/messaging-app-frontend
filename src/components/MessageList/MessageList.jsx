@@ -53,8 +53,6 @@ function MessageList({
           const previousMessage = messages[index - 1];
           const nextMessage = messages[index + 1];
 
-          console.log(previousMessage);
-
           const isFirstInGroup = !belongsToSameGroup(previousMessage, message);
 
           const isLastInGroup = !belongsToSameGroup(message, nextMessage);
