@@ -1,6 +1,10 @@
+import { Fragment } from "react";
 import { getSocket } from "../../services/socketService";
 import Message from "../Message/Message";
 import style from "./MessageList.module.css";
+import { formatDateSeparator } from "../../utils/messageDate";
+import { isSameDay } from "date-fns";
+import TypingIndicator from "../TypingIndicator/TypingIndicator";
 
 function MessageList({
   loadingMessages,
@@ -55,26 +59,40 @@ function MessageList({
 
           const isLastInGroup = !belongsToSameGroup(message, nextMessage);
 
+          const showDateSeparator =
+            !previousMessage ||
+            !isSameDay(
+              new Date(previousMessage.createdAt),
+              new Date(message.createdAt),
+            );
+
           return (
-            <Message
-              key={message.id}
-              messageId={message.id}
-              content={message.content}
-              createdAt={message.createdAt}
-              isOwnMessage={message.senderId === userId}
-              isRead={
-                message.senderId === userId &&
-                recipientLastReadAt &&
-                new Date(message.createdAt) <= new Date(recipientLastReadAt)
-              }
-              isFirstInGroup={isFirstInGroup}
-              isLastInGroup={isLastInGroup}
-              onDelete={handleDeleteMessage}
-            />
+            <Fragment key={message.id}>
+              {showDateSeparator && (
+                <div className={style.dateSeparator}>
+                  <span>{formatDateSeparator(message.createdAt)}</span>
+                </div>
+              )}
+
+              <Message
+                messageId={message.id}
+                content={message.content}
+                createdAt={message.createdAt}
+                isOwnMessage={message.senderId === userId}
+                isRead={
+                  message.senderId === userId &&
+                  recipientLastReadAt &&
+                  new Date(message.createdAt) <= new Date(recipientLastReadAt)
+                }
+                isFirstInGroup={isFirstInGroup}
+                isLastInGroup={isLastInGroup}
+                onDelete={handleDeleteMessage}
+              />
+            </Fragment>
           );
         })}
 
-        {isTyping && <div>...</div>}
+        {isTyping && <TypingIndicator />}
 
         <div ref={messageEndRef} />
       </div>
