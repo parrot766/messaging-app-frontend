@@ -1,4 +1,4 @@
-import { formatMessageTimestamp } from "../../utils/formatMessageTimestamp";
+import { format } from "date-fns";
 import style from "./Message.module.css";
 
 function Message({
@@ -38,7 +38,7 @@ function Message({
       {isLastInGroup && (
         <div className={style.metadata}>
           <time dateTime={new Date(createdAt).toISOString()}>
-            {formatMessageTimestamp(createdAt)}
+            {format(new Date(createdAt), "h:mm a")}
           </time>
           {isOwnMessage && (
             <span className={style.messageStatus}>
