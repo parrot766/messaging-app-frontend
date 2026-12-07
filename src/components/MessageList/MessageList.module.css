@@ -11,9 +11,9 @@
 }
 
 .messagesWrapper {
-  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
   width: 100%;
+  margin-top: auto;
 }
