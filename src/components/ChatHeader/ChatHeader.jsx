@@ -1,24 +1,38 @@
+import Avatar from "../Avatar/Avatar";
 import style from "./ChatHeader.module.css";
 
 function ChatHeader({ chat, recipient, recipientIsOnline }) {
+  const recipientName = recipient?.profile?.username ?? "Deleted user";
+
+  const avatarUrl = recipient?.profile?.avatarUrl;
+
   return (
-    <div className={style.topBar}>
+    <header className={style.topBar}>
       {!chat ? (
-        "Loading"
-      ) : recipient ? (
-        <div className={style.chatRecipient}>
-          <img src={recipient.profile.avatarUrl} />
-          <div>{recipient.profile.username}</div>
-          <div>{recipientIsOnline ? "Online" : "Offline"}</div>
-        </div>
+        <span className={style.loading}>Loading...</span>
       ) : (
         <div className={style.chatRecipient}>
-          <div>Deleted user</div>
+          <Avatar src={avatarUrl} name={recipientName} size={44} />
+
+          <div className={style.recipientInfo}>
+            <span className={style.recipientName}>{recipientName}</span>
+
+            {recipient?.profile && (
+              <div className={style.presence}>
+                <span
+                  className={`${style.statusDot} ${
+                    recipientIsOnline ? style.online : ""
+                  }`}
+                />
+
+                <span>{recipientIsOnline ? "Online" : "Offline"}</span>
+              </div>
+            )}
+          </div>
         </div>
       )}
-
       <div>options</div>
-    </div>
+    </header>
   );
 }
 
