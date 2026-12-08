@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import { getMyChats } from "../../services/ChatService";
 import { useEffect, useState } from "react";
 import ChatCard from "../ChatCard.jsx/ChatCard";
@@ -96,34 +96,42 @@ function ChatList() {
 
   return (
     <div className={style.chatWrapper}>
-      <div className={style.chatList}>
-        {loadingChats ? (
-          <div>Loading chats...</div>
-        ) : chatError ? (
-          <div>{chatError}</div>
-        ) : (
-          chats.map((chat) => {
-            const recipient = chat.members.find(
-              (member) => member.profile?.userId !== user.id,
-            );
-            return (
-              <Link
-                to={`${chat.uuid}`}
-                key={chat.id}
-                className={style.chatLink}
-              >
-                <ChatCard
-                  recipient={recipient?.profile.username}
-                  avatarUrl={recipient?.profile.avatarUrl}
-                  latestMessage={chat.latestMessage}
-                  unreadCount={chat.unreadCount}
-                  isOnline={onlineUsers.includes(recipient?.profile.userId)}
-                />
-              </Link>
-            );
-          })
-        )}
-      </div>
+      <aside className={style.sidebar}>
+        <div className={style.sidebarHeader}>
+          <h2>Messages</h2>
+        </div>
+
+        <div className={style.chatList}>
+          {loadingChats ? (
+            <div>Loading chats...</div>
+          ) : chatError ? (
+            <div>{chatError}</div>
+          ) : (
+            chats.map((chat) => {
+              const recipient = chat.members.find(
+                (member) => member.profile?.userId !== user.id,
+              );
+              return (
+                <NavLink
+                  to={`${chat.uuid}`}
+                  key={chat.id}
+                  className={({ isActive }) =>
+                    `${style.chatLink} ${isActive ? style.active : ""}`
+                  }
+                >
+                  <ChatCard
+                    recipient={recipient?.profile.username}
+                    avatarUrl={recipient?.profile.avatarUrl}
+                    latestMessage={chat.latestMessage}
+                    unreadCount={chat.unreadCount}
+                    isOnline={onlineUsers.includes(recipient?.profile.userId)}
+                  />
+                </NavLink>
+              );
+            })
+          )}
+        </div>
+      </aside>
       <Outlet context={{ updateChat, clearUnreadCount }} />
     </div>
   );
