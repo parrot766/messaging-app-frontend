@@ -1,22 +1,98 @@
-.friend-card {
-  display: flex;
-  max-width: 40%;
-  gap: 3%;
-}
-
-.avatar {
-  border-radius: 50%;
-  width: 15%;
-}
-
-.buttons {
-  display: flex;
-  gap: 10px;
-}
-
-.friend-card > div {
+.friendCard {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 15%;
+  gap: 12px;
+
+  padding: 16px 20px;
+  min-width: 0;
+
+  transition: background-color 150ms ease;
+}
+
+.friendCard:hover {
+  background: var(--color-chat);
+}
+
+.friendCard + .friendCard {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.profileLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.username {
+  font-size: 15px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profileLink:hover .username {
+  color: var(--color-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+.confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 12px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.confirmation > p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .friendCard {
+    padding: 16px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .profileLink {
+    flex-basis: 100%;
+  }
+
+  .row > .actions {
+    margin-left: auto;
+  }
 }
