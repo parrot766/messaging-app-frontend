@@ -1,4 +1,6 @@
+import { Navigate } from "react-router";
 import App from "./App";
+import AuthLayout from "./components/AuthLayout/AuthLayout.jsx";
 import Login from "./components/Login/Login";
 import Signup from "./components/Signup/Signup";
 import RequireAuth from "./components/RequireAuth";
@@ -12,27 +14,46 @@ import FriendsList from "./components/FriendsList/FriendsList";
 const routes = [
   {
     path: "/",
-    element: <App />,
     children: [
-      { path: "signup", element: <Signup /> },
-      { path: "login", element: <Login /> },
+      {
+        element: <AuthLayout />,
+        children: [
+          { path: "signup", element: <Signup /> },
+          { path: "login", element: <Login /> },
+        ],
+      },
       {
         element: <RequireAuth />,
         children: [
           {
-            path: "chats",
-            element: <ChatList />,
+            element: <App />,
             children: [
-              { index: true, element: <EmptyChat /> },
-              { path: ":chatUuid", element: <Chat /> },
+              {
+                index: true,
+                element: <Navigate to="/chats" replace />,
+              },
+              {
+                path: "chats",
+                element: <ChatList />,
+                children: [
+                  { index: true, element: <EmptyChat /> },
+                  { path: ":chatUuid", element: <Chat /> },
+                ],
+              },
+              {
+                path: "profile",
+                element: <MyProfile />,
+              },
+              {
+                path: "users/:username",
+                element: <UserProfile />,
+              },
+              {
+                path: "friends",
+                element: <FriendsList />,
+              },
             ],
           },
-          { path: "profile", element: <MyProfile /> },
-          {
-            path: "users",
-            children: [{ path: ":username", element: <UserProfile /> }],
-          },
-          { path: "friends", element: <FriendsList /> },
         ],
       },
     ],
