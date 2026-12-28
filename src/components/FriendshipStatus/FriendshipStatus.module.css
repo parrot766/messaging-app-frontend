@@ -1,0 +1,32 @@
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.label > svg {
+  flex-shrink: 0;
+}
+
+.friends {
+  color: var(--color-online);
+}
+
+.received {
+  color: var(--color-primary);
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
