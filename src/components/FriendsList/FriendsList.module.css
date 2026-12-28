@@ -1,0 +1,91 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionHeader > h2 {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  padding: 2px 8px;
+
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.friendsList {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 40px 24px;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.spinner {
+  color: var(--color-primary);
+  animation: spin 800ms linear infinite;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 12px 16px;
+
+  background: rgb(248 113 113 / 8%);
+  color: var(--color-error);
+  border: 1px solid rgb(248 113 113 / 20%);
+  border-radius: var(--radius-md);
+
+  font-size: 13px;
+}
+
+.error > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
