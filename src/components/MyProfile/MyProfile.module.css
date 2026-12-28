@@ -1,0 +1,192 @@
+.profileCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  padding: 24px;
+
+  background: var(--color-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.identityInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.username {
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  overflow-wrap: anywhere;
+}
+
+.avatarActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.bioSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionHeader > h2,
+.sectionHeader > h3 {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bioSection .sectionHeader {
+  justify-content: space-between;
+}
+
+.bio {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.emptyBio {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.bioEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bioEditor > textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px 14px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+.bioEditor > textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.bioEditor > textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.bioEditor > textarea:disabled {
+  opacity: 0.6;
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.requestsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  padding: 2px 8px;
+
+  background: var(--color-surface);
+  border-radius: 999px;
+
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.requestsList {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.requestFeedback {
+  padding: 16px;
+}
+
+@media (max-width: 480px) {
+  .profileCard {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .identity {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .identityInfo {
+    align-items: center;
+    width: 100%;
+  }
+
+  .avatarActions {
+    align-items: center;
+  }
+
+  .username {
+    font-size: 22px;
+  }
+}
