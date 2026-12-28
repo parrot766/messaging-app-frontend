@@ -1,4 +1,87 @@
 .nav {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 8px 24px;
+
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  white-space: nowrap;
+}
+
+.brand > svg {
+  color: var(--color-primary);
+}
+
+.navLinks,
+.accountActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.accountActions {
+  margin-left: auto;
+}
+
+.navLink,
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+  padding: 0 12px;
+
+  gap: 8px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--color-text-secondary);
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.navLink:hover,
+.logoutButton:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.navLink.active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.navLink:focus-visible,
+.logoutButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
