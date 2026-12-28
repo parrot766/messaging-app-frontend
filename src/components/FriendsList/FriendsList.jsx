@@ -3,7 +3,9 @@ import { deleteFriend, getMyFriends } from "../../services/friendsService";
 import FriendCard from "../FriendCard/FriendCard";
 import { openChat } from "../../services/ChatService";
 import { useNavigate } from "react-router";
-import { Users, LoaderCircle, CircleAlert } from "lucide-react";
+import { Users } from "lucide-react";
+import LoadingState from "../LoadingState/LoadingState";
+import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import PageContainer from "../PageContainer/PageContainer";
 import EmptyState from "../EmptyState/EmptyState";
 import style from "./FriendsList.module.css";
@@ -78,19 +80,9 @@ function FriendsList() {
       description="Manage your friends and start conversations."
     >
       {loadingFriends ? (
-        <div className={style.loading} role="status">
-          <LoaderCircle
-            size={20}
-            className={style.spinner}
-            aria-hidden="true"
-          />
-          Loading friends...
-        </div>
+        <LoadingState message="Loading friends..." />
       ) : friendsError ? (
-        <p className={style.error} role="alert">
-          <CircleAlert size={16} aria-hidden="true" />
-          {friendsError}
-        </p>
+        <ErrorMessage message={friendsError} />
       ) : (
         <section className={style.section}>
           <div className={style.sectionHeader}>
@@ -99,19 +91,8 @@ function FriendsList() {
             <span className={style.count}>{friends.length}</span>
           </div>
 
-          {unfriendError && (
-            <p className={style.error} role="alert">
-              <CircleAlert size={16} aria-hidden="true" />
-              {unfriendError}
-            </p>
-          )}
-
-          {openChatError && (
-            <p className={style.error} role="alert">
-              <CircleAlert size={16} aria-hidden="true" />
-              {openChatError}
-            </p>
-          )}
+          <ErrorMessage message={unfriendError} />
+          <ErrorMessage message={openChatError} />
 
           <div className={style.friendsList}>
             {friends.length === 0 ? (
